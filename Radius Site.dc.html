@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Radius – Clínica de Imagem · Fortaleza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;background:#fff;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+a{color:#3D7F0E}
+a:hover{color:#2F650A}
+button,input{font:inherit}
+:focus-visible{outline:3px solid #1D6FB8;outline-offset:2px}
+@keyframes rIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</helmet>
+<div style="background:#fff;color:#1F2A1F;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55">
+
+<header style="position:sticky;top:0;z-index:30;background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(226,230,224,.7)">
+  <div style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:24px">
+    <a href="#topo" onClick="{{ goHome }}" aria-label="Radius – Clínica de Imagem, início" style="display:flex;align-items:center;height:48px;flex:none"><img src="radius-imagens/site/logoradius-transparente.png" alt="Radius – Clínica de Imagem" width="121" height="48" style="display:block;height:48px;width:auto"></img></a>
+    <nav aria-label="Principal" style="display:{{ deskNav }};gap:4px;flex:1">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><a href="{{ n.href }}" onClick="{{ goHome }}" style="padding:10px 12px;border-radius:8px;color:#1F2A1F;text-decoration:none;font-weight:500;font-size:15px" style-hover="background:#F2F5F0;color:#1F2A1F">{{ n.label }}</a></sc-for>
+    </nav>
+    <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
+      <a href="https://naja.example" target="_blank" rel="noopener" style="display:{{ deskNav }};padding:10px 12px;font-weight:600;font-size:15px;text-decoration:none">Resultados de exames ↗</a>
+      <a href="Radius%20Agendamento.dc.html" style="min-height:44px;padding:0 20px;border-radius:10px;background:#3D7F0E;color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;text-decoration:none;transition:transform .1s" style-hover="background:#356F0C;color:#fff" style-active="transform:scale(.97)">{{ ctaShort }}</a>
+      <button onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="Menu" style="display:{{ mobNav }};width:44px;height:44px;border:0;border-radius:10px;background:#F2F5F0;cursor:pointer;place-items:center;color:#1F2A1F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="{{ menuIcon }}"></path></svg></button>
+    </div>
+  </div>
+  <sc-if value="{{ showMobMenu }}" hint-placeholder-val="{{ false }}">
+    <nav aria-label="Menu móvel" style="padding:8px 16px 16px;display:flex;flex-direction:column;animation:rIn .3s cubic-bezier(.32,.72,0,1) both">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><a href="{{ n.href }}" onClick="{{ closeMenu }}" style="min-height:52px;display:flex;align-items:center;padding:0 8px;border-bottom:1px solid #E2E6E0;color:#1F2A1F;text-decoration:none;font-weight:500;font-size:18px">{{ n.label }}</a></sc-for>
+      <a href="https://naja.example" target="_blank" rel="noopener" style="min-height:52px;display:flex;align-items:center;padding:0 8px;font-weight:600;font-size:18px;text-decoration:none">Resultados de exames ↗</a>
+    </nav>
+  </sc-if>
+</header>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<main id="topo">
+  <section data-screen-label="Hero" style="position:relative;min-height:{{ heroH }};display:flex;align-items:flex-end;overflow:hidden;background:#1F2A1F">
+    <div style="position:absolute;inset:0;display:{{ deskNav }}"><image-slot id="fachada-angulo" shape="rect" src="radius-imagens/google-maps/fachada-angulo.jpg" placeholder="fachada-angulo.jpg (hero desktop)"></image-slot></div>
+    <div style="position:absolute;inset:0;display:{{ mobBlock }}"><image-slot id="fachada-portao" shape="rect" src="radius-imagens/google-maps/fachada-portao.jpg" placeholder="fachada-portao.jpg (hero mobile)"></image-slot></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,15,.15) 0%,rgba(15,22,15,.55) 45%,rgba(15,22,15,.85) 100%);pointer-events:none"></div>
+    <div style="position:relative;max-width:1200px;width:100%;margin:0 auto;padding:{{ heroPad }};color:#fff;pointer-events:none">
+      <div style="max-width:680px;animation:rIn .7s cubic-bezier(.32,.72,0,1) both">
+        <h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:{{ h1Size }};line-height:1.08;letter-spacing:-0.025em;text-wrap:balance">Agende seu exame de imagem online, em poucos minutos.</h1>
+        <p style="margin:16px 0 0;font-size:{{ leadSize }};line-height:1.5;color:#F1F4EF;max-width:560px;text-wrap:pretty">Mais de 24 anos de diagnóstico por imagem em Fortaleza. Escolha o exame, o horário e receba o preparo direto no WhatsApp.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;pointer-events:auto">
+          <a href="Radius%20Agendamento.dc.html" style="min-height:56px;padding:0 28px;border-radius:10px;background:#3D7F0E;color:#fff;font-weight:600;font-size:17px;display:flex;align-items:center;text-decoration:none;transition:transform .1s" style-hover="background:#356F0C;color:#fff" style-active="transform:scale(.97)">Agendar exame</a>
+          <a href="https://wa.me/5585989678732" target="_blank" rel="noopener" style="min-height:56px;padding:0 24px;border-radius:10px;background:rgba(255,255,255,.16);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:600;font-size:17px;display:flex;align-items:center;text-decoration:none" style-hover="background:rgba(255,255,255,.26);color:#fff" style-active="transform:scale(.97)">Falar no WhatsApp</a>
+        </div>
+        <ul style="list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;font-weight:500;color:#fff">
+          <li style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#64BE1E"></span>Certificação CBR em Mamografia</li>
+          <li style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#64BE1E"></span>Estacionamento próprio</li>
+          <li style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#64BE1E"></span>Mais de 15 convênios</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="busca-t" style="background:#F7F9F6;padding:{{ secPadSm }}">
+    <div style="max-width:880px;margin:0 auto">
+      <h2 id="busca-t" style="margin:0 0 12px;font-family:Poppins,sans-serif;font-weight:600;font-size:22px;letter-spacing:-0.01em"><label for="busca">Qual exame você precisa fazer?</label></h2>
+      <div style="position:relative">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B6470" stroke-width="2" stroke-linecap="round" style="position:absolute;left:18px;top:19px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="busca" type="search" role="combobox" aria-expanded="{{ acOpen }}" aria-controls="busca-lista" aria-autocomplete="list" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onQKey }}" placeholder="Ex.: joelho, abdome, mamografia" autocomplete="off" style="width:100%;height:60px;border:1px solid #CBD2C7;border-radius:12px;padding:0 18px 0 52px;font-size:17px;background:#fff;color:#1F2A1F;box-shadow:0 2px 12px rgba(31,42,31,.05)"></input>
+        <sc-if value="{{ acOpen }}" hint-placeholder-val="{{ false }}">
+          <ul id="busca-lista" role="listbox" style="position:absolute;left:0;right:0;top:66px;z-index:10;list-style:none;margin:0;padding:6px;background:rgba(255,255,255,.92);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid #E2E6E0;border-radius:12px;box-shadow:0 16px 40px rgba(31,42,31,.14);animation:rIn .25s cubic-bezier(.32,.72,0,1) both">
+            <sc-for list="{{ ac }}" as="r" hint-placeholder-count="3">
+              <li role="option" aria-selected="{{ r.active }}"><a href="{{ r.href }}" onClick="{{ r.go }}" style="display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;padding:6px 12px;border-radius:8px;background:{{ r.bg }};text-decoration:none;color:#1F2A1F" style-hover="background:#EEF7E6;color:#1F2A1F"><span><span style="display:block;font-weight:600">{{ r.name }}</span><span style="font-size:14px;color:#5B6470">{{ r.mod }} · {{ r.dur }} min</span></span><span style="font-size:14px;font-weight:600;color:#3D7F0E;white-space:nowrap">{{ r.cta }}</span></a></li>
+            </sc-for>
+            <sc-if value="{{ acEmpty }}" hint-placeholder-val="{{ false }}"><li style="padding:12px;color:#5B6470">Nenhum exame encontrado. <a href="https://wa.me/5585989678732" target="_blank" rel="noopener">Pergunte no WhatsApp</a>.</li></sc-if>
+          </ul>
+        </sc-if>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="7"><button onClick="{{ c.go }}" style="min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #D5DCD1;background:#fff;color:#1F2A1F;font-weight:500;font-size:15px;cursor:pointer;transition:transform .1s" style-hover="background:#EEF7E6;border-color:#A9C98F" style-active="transform:scale(.96)">{{ c.label }}</button></sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="como-t" style="padding:{{ secPad }}">
+    <div style="max-width:1200px;margin:0 auto">
+      <h2 id="como-t" style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:{{ h2Size }};line-height:1.1;letter-spacing:-0.02em">Como funciona</h2>
+      <ol style="list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+        <li style="padding:28px;border-radius:16px;background:#F7F9F6"><div style="width:48px;height:48px;border-radius:50%;background:#64BE1E;color:#fff;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4-4"></path></svg></div><p style="margin:20px 0 0;font-size:14px;font-weight:600;color:#3D7F0E">Passo 1</p><p style="margin:2px 0 0;font-size:19px;font-weight:600;line-height:1.3">Escolha o exame e o convênio.</p></li>
+        <li style="padding:28px;border-radius:16px;background:#F7F9F6"><div style="width:48px;height:48px;border-radius:50%;background:#64BE1E;color:#fff;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></div><p style="margin:20px 0 0;font-size:14px;font-weight:600;color:#3D7F0E">Passo 2</p><p style="margin:2px 0 0;font-size:19px;font-weight:600;line-height:1.3">Escolha dia e horário.</p></li>
+        <li style="padding:28px;border-radius:16px;background:#F7F9F6"><div style="width:48px;height:48px;border-radius:50%;background:#64BE1E;color:#fff;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div><p style="margin:20px 0 0;font-size:14px;font-weight:600;color:#3D7F0E">Passo 3</p><p style="margin:2px 0 0;font-size:19px;font-weight:600;line-height:1.3">Receba a confirmação e o preparo no WhatsApp.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="exames" aria-labelledby="ex-t" style="padding:{{ secPad }};background:#F7F9F6">
+    <div style="max-width:1200px;margin:0 auto">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+        <div><h2 id="ex-t" style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:{{ h2Size }};line-height:1.1;letter-spacing:-0.02em">Exames</h2><p style="margin:10px 0 0;color:#5B6470;font-size:18px">Diagnóstico por imagem com tecnologia, cuidado e sem complicação para agendar.</p></div>
+        <button onClick="{{ allExams }}" style="min-height:44px;padding:0 4px;border:0;background:none;color:#3D7F0E;font-weight:600;font-size:16px;cursor:pointer">Ver todos os exames →</button>
+      </div>
+      <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+        <sc-for list="{{ mods }}" as="m" hint-placeholder-count="8">
+          <button onClick="{{ m.go }}" style="text-align:left;display:flex;flex-direction:column;background:#fff;border:1px solid #E2E6E0;border-radius:16px;overflow:hidden;padding:0;cursor:pointer;color:#1F2A1F;box-shadow:0 1px 2px rgba(31,42,31,.04);transition:transform .25s cubic-bezier(.32,.72,0,1),box-shadow .25s" style-hover="transform:translateY(-3px);box-shadow:0 12px 32px rgba(31,42,31,.10)" style-active="transform:scale(.98)">
+            <sc-if value="{{ m.img }}" hint-placeholder-val="{{ false }}"><div style="height:150px;width:100%"><image-slot id="{{ m.img }}" shape="rect" src="{{ m.src }}" credit="{{ m.credit }}" placeholder="{{ m.imgPh }}"></image-slot></div></sc-if>
+            <sc-if value="{{ m.noImg }}" hint-placeholder-val="{{ true }}"><div style="height:150px;width:100%;background:#EEF7E6;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden"><span style="position:absolute;right:-40px;bottom:-60px;width:160px;height:160px;border-radius:50%;border:10px solid #64BE1E;opacity:.35"></span><span style="font-family:Poppins,sans-serif;font-weight:600;font-size:40px;color:#3D7F0E;letter-spacing:-0.02em">{{ m.abbr }}</span></div></sc-if>
+            <div style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1">
+              <span style="font-weight:600;font-size:18px">{{ m.name }}</span>
+              <span style="color:#5B6470;font-size:15px">{{ m.desc }}</span>
+              <span style="margin-top:auto;padding-top:10px;color:#3D7F0E;font-weight:600;font-size:15px">Ver exames →</span>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="convenios" aria-labelledby="cv-t" style="padding:{{ secPad }}">
+    <div style="max-width:1200px;margin:0 auto">
+      <h2 id="cv-t" style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:{{ h2Size }};line-height:1.1;letter-spacing:-0.02em">Convênios</h2>
+      <p style="margin:10px 0 0;color:#5B6470;font-size:18px">Alguns exames exigem autorização prévia do convênio. Avisamos você no agendamento.</p>
+      <ul style="list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
+        <sc-for list="{{ convs }}" as="c" hint-placeholder-count="17"><li style="min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 12px;border-radius:12px;border:1px solid #E2E6E0;font-weight:600;font-size:15px;color:#1F2A1F;background:{{ c.bg }}">{{ c.name }}</li></sc-for>
+      </ul>
+    </div>
+  </section>
+
+  <section id="estrutura" aria-labelledby="es-t" style="padding:{{ secPad }};background:#F7F9F6">
+    <div style="max-width:1200px;margin:0 auto">
+      <h2 id="es-t" style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:{{ h2Size }};line-height:1.1;letter-spacing:-0.02em">Estrutura e conforto</h2>
+      <ul style="list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px">
+        <li style="padding:8px 16px;border-radius:999px;background:#fff;border:1px solid #E2E6E0;font-weight:500;font-size:15px">Estacionamento próprio</li>
+        <li style="padding:8px 16px;border-radius:999px;background:#fff;border:1px solid #E2E6E0;font-weight:500;font-size:15px">Café de cortesia</li>
+        <li style="padding:8px 16px;border-radius:999px;background:#fff;border:1px solid #E2E6E0;font-weight:500;font-size:15px">Acessibilidade</li>
+        <li style="padding:8px 16px;border-radius:999px;background:#fff;border:1px solid #E2E6E0;font-weight:500;font-size:15px">Ressonância Philips</li>
+      </ul>
+      <div style="margin-top:28px;display:grid;grid-template-columns:{{ galCols }};grid-auto-rows:{{ galRow }};gap:12px">
+        <figure style="margin:0;grid-column:{{ galBig }};grid-row:{{ galBigRow }};position:relative"><image-slot id="recepcao-principal" radius="16" src="radius-imagens/google-maps/recepcao-principal.jpg" placeholder="recepcao-principal.jpg"></image-slot><figcaption style="position:absolute;left:12px;bottom:12px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);font-size:14px;font-weight:600;pointer-events:none">Recepção</figcaption></figure>
+        <figure style="margin:0;position:relative"><image-slot id="sala-espera-corredor" radius="16" src="radius-imagens/google-maps/sala-espera-corredor.jpg" placeholder="sala-espera-corredor.jpg"></image-slot><figcaption style="position:absolute;left:12px;bottom:12px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);font-size:14px;font-weight:600;pointer-events:none">Sala de espera</figcaption></figure>
+        <figure style="margin:0;position:relative"><image-slot id="cafe-cortesia" radius="16" src="radius-imagens/google-maps/cafe-cortesia.jpg" placeholder="cafe-cortesia.jpg"></image-slot><figcaption style="position:absolute;left:12px;bottom:12px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);font-size:14px;font-weight:600;pointer-events:none">Café de cortesia</figcaption></figure>
+        <figure style="margin:0;position:relative"><image-slot id="estacionamento" radius="16" src="radius-imagens/google-maps/estacionamento.jpg" placeholder="estacionamento.jpg"></image-slot><figcaption style="position:absolute;left:12px;bottom:12px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);font-size:14px;font-weight:600;pointer-events:none">Estacionamento</figcaption></figure>
+        <figure style="margin:0;position:relative"><image-slot id="escada-interna" radius="16" src="radius-imagens/google-maps/escada-interna.jpg" placeholder="escada-interna.jpg"></image-slot><figcaption style="position:absolute;left:12px;bottom:12px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);font-size:14px;font-weight:600;pointer-events:none">Acesso interno</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="quem-somos" aria-labelledby="qs-t" style="padding:{{ secPad }}">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:center">
+      <div style="position:relative;aspect-ratio:4/3">
+        <span aria-hidden="true" style="position:absolute;left:-18px;top:-18px;width:55%;aspect-ratio:1;border-radius:50%;border:12px solid #64BE1E;clip-path:inset(0 50% 50% 0)"></span>
+        <div style="position:relative;width:100%;height:100%"><image-slot id="fachada-lateral" radius="20" src="radius-imagens/google-maps/fachada-lateral.jpg" placeholder="fachada-lateral.jpg"></image-slot></div>
+      </div>
+      <div>
+        <h2 id="qs-t" style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:{{ h2Size }};line-height:1.1;letter-spacing:-0.02em">Quem somos</h2>
+        <p style="margin:20px 0 0;font-size:19px;line-height:1.6;text-wrap:pretty">Há mais de 24 anos, a Clínica Radius é referência em diagnóstico por imagem no Ceará. Unimos equipamentos modernos, equipe especializada e um atendimento humanizado para que você tenha resultados precisos com conforto.</p>
+        <div style="margin-top:28px;display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:16px;background:#EEF7E6">
+          <span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:50%;background:#3D7F0E;color:#fff;display:grid;place-items:center;font-family:Poppins,sans-serif;font-weight:700;font-size:15px">CBR</span>
+          <p style="margin:0;font-weight:600">Certificação do Colégio Brasileiro de Radiologia em Mamografia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cc-t" style="padding:{{ secPadTop0 }}">
+    <div style="max-width:1200px;margin:0 auto">
+      <h2 id="cc-t" style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:{{ h2Size }};line-height:1.1;letter-spacing:-0.02em">Corpo clínico</h2>
+      <div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px">
+        <sc-for list="{{ docs }}" as="d" hint-placeholder-count="6">
+          <article style="padding:24px;border-radius:16px;border:1px solid #E2E6E0;background:#fff">
+            <div aria-hidden="true" style="width:64px;height:64px;border-radius:50%;background:#EEF7E6;color:#3D7F0E;display:grid;place-items:center;font-family:Poppins,sans-serif;font-weight:600;font-size:22px">{{ d.ini }}</div>
+            <h3 style="margin:16px 0 0;font-size:18px;font-weight:600">{{ d.name }}</h3>
+            <p style="margin:2px 0 0;color:#1F2A1F;font-size:15px">{{ d.spec }}</p>
+            <p style="margin:8px 0 0;color:#5B6470;font-size:14px">{{ d.reg }}</p>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Resultados de exames" style="padding:{{ secPadSm }}">
+    <div style="max-width:1200px;margin:0 auto;border-radius:20px;background:#1F2A1F;color:#fff;padding:32px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;position:relative;overflow:hidden">
+      <span aria-hidden="true" style="position:absolute;right:-80px;top:-120px;width:300px;height:300px;border-radius:50%;border:18px solid #64BE1E;opacity:.5"></span>
+      <div style="position:relative"><p style="margin:0;font-size:14px;font-weight:600;color:#A6DB7C">Resultados de exames</p><p style="margin:4px 0 0;font-family:Poppins,sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em">Seus resultados ficam prontos em até 3 dias úteis.</p></div>
+      <a href="https://naja.example" target="_blank" rel="noopener" style="position:relative;min-height:52px;padding:0 24px;border-radius:10px;background:#fff;color:#1F2A1F;font-weight:600;display:flex;align-items:center;text-decoration:none" style-hover="background:#EEF7E6;color:#1F2A1F" style-active="transform:scale(.97)">Acessar portal de resultados ↗</a>
+    </div>
+  </section>
+
+  <section id="contato" aria-labelledby="ct-t" style="padding:{{ secPad }};background:#F7F9F6">
+    <div style="max-width:1200px;margin:0 auto">
+      <h2 id="ct-t" style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:{{ h2Size }};line-height:1.1;letter-spacing:-0.02em">Contato e como chegar</h2>
+      <div style="margin-top:32px;display:grid;grid-template-columns:{{ contactCols }};gap:16px">
+        <div style="border-radius:16px;overflow:hidden;min-height:340px;background:#E6EAE3;border:1px solid #E2E6E0"><iframe title="Mapa: Clínica Radius" src="https://maps.google.com/maps?q=R.%20Padre%20Valdevino%2C%20317%2C%20Aldeota%2C%20Fortaleza&z=16&output=embed" style="border:0;width:100%;height:100%;min-height:340px;display:block" loading="lazy"></iframe></div>
+        <div style="background:#fff;border:1px solid #E2E6E0;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+          <div><p style="margin:0;font-size:14px;color:#5B6470">Endereço</p><p style="margin:2px 0 0;font-weight:600">R. Padre Valdevino, 317 – Aldeota, Fortaleza/CE<br>CEP 60135-040</p></div>
+          <div><p style="margin:0;font-size:14px;color:#5B6470">Horário</p><p style="margin:2px 0 0;font-weight:600">Seg a Sex, 7h às 18h</p></div>
+          <div><p style="margin:0;font-size:14px;color:#5B6470">Telefones</p><p style="margin:2px 0 0;font-weight:600"><a href="tel:+558532011515" style="color:#1F2A1F">(85) 3201-1515</a> · Ressonância <a href="tel:+558532011520" style="color:#1F2A1F">(85) 3201-1520</a></p></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto">
+            <a href="https://wa.me/5585989678732" target="_blank" rel="noopener" style="min-height:48px;padding:0 18px;border-radius:10px;background:#3D7F0E;color:#fff;font-weight:600;display:flex;align-items:center;text-decoration:none" style-hover="color:#fff;background:#356F0C">WhatsApp (85) 98967-8732</a>
+            <a href="https://maps.google.com/?q=R.+Padre+Valdevino,+317,+Aldeota,+Fortaleza" target="_blank" rel="noopener" style="min-height:48px;padding:0 18px;border-radius:10px;border:1px solid #E2E6E0;color:#1F2A1F;font-weight:600;display:flex;align-items:center;text-decoration:none">Abrir rota</a>
+          </div>
+        </div>
+        <figure style="margin:0;background:#fff;border:1px solid #E2E6E0;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px">
+          <div style="flex:1;min-height:260px"><image-slot id="entrada-placa" radius="10" src="radius-imagens/google-maps/entrada-placa.jpg" placeholder="entrada-placa.jpg"></image-slot></div>
+          <figcaption style="font-weight:600;text-align:center;padding-bottom:4px">Procure esta placa na entrada</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+</sc-if>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="Exames" style="max-width:1000px;margin:0 auto;padding:{{ pagePad }};min-height:70vh;animation:rIn .45s cubic-bezier(.32,.72,0,1) both">
+  <nav aria-label="Trilha" style="font-size:15px;color:#5B6470"><a href="#topo" onClick="{{ goHome }}">Início</a> / Exames</nav>
+  <h1 style="margin:12px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:{{ h2Size }};line-height:1.1;letter-spacing:-0.02em">{{ listTitle }}</h1>
+  <div role="tablist" aria-label="Modalidades" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px">
+    <sc-for list="{{ filterChips }}" as="c" hint-placeholder-count="8"><button role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.go }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.color }};font-weight:600;font-size:15px;cursor:pointer" style-active="transform:scale(.96)">{{ c.label }}</button></sc-for>
+  </div>
+  <div style="margin-top:24px;border:1px solid #E2E6E0;border-radius:16px;overflow:hidden">
+    <sc-for list="{{ listExams }}" as="e" hint-placeholder-count="6">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 20px;border-bottom:1px solid #E2E6E0;background:#fff">
+        <div style="flex:1;min-width:220px"><div style="font-weight:600;font-size:17px">{{ e.name }}</div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:#5B6470;margin-top:2px"><span>{{ e.mod }} · {{ e.dur }} min</span><sc-if value="{{ e.needsPrep }}" hint-placeholder-val="{{ false }}"><span style="background:#FEF3C7;color:#92400E;border-radius:999px;padding:1px 10px;font-weight:600;font-size:13px">⚠ Exige preparo</span></sc-if></div></div>
+        <sc-if value="{{ e.hasDetail }}" hint-placeholder-val="{{ false }}"><button onClick="{{ e.detail }}" style="min-height:44px;padding:0 14px;border:0;background:none;color:#3D7F0E;font-weight:600;cursor:pointer">Detalhes</button></sc-if>
+        <a href="Radius%20Agendamento.dc.html" style="min-height:44px;padding:0 18px;border-radius:10px;background:#EEF7E6;color:#2F650A;font-weight:600;display:flex;align-items:center;text-decoration:none" style-hover="background:#DDEFCB;color:#2F650A">Agendar</a>
+      </div>
+    </sc-for>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="Detalhe · US Abdome Total" style="max-width:1100px;margin:0 auto;padding:{{ pagePad }};animation:rIn .45s cubic-bezier(.32,.72,0,1) both">
+  <nav aria-label="Trilha" style="font-size:15px;color:#5B6470"><a href="#topo" onClick="{{ goHome }}">Início</a> / <a href="#exames" onClick="{{ goUS }}">Ultrassonografia</a> / Abdome Total</nav>
+  <div style="display:grid;grid-template-columns:{{ detailCols }};gap:40px;margin-top:16px;align-items:start">
+    <div>
+      <p style="margin:0;font-weight:600;color:#3D7F0E">Ultrassonografia</p>
+      <h1 style="margin:6px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:{{ h1Detail }};line-height:1.08;letter-spacing:-0.025em;text-wrap:balance">Ultrassonografia de Abdome Total</h1>
+      <p style="margin:16px 0 0;font-size:19px;line-height:1.6;color:#1F2A1F;text-wrap:pretty">Exame de imagem sem radiação que avalia os órgãos do abdome, como fígado, vesícula, pâncreas, baço, rins e bexiga. É indolor e feito com um gel na pele.</p>
+      <dl style="margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+        <div style="padding:16px;border-radius:12px;background:#F7F9F6"><dt style="font-size:14px;color:#5B6470">Duração</dt><dd style="margin:2px 0 0;font-weight:600;font-size:18px">20 min</dd></div>
+        <div style="padding:16px;border-radius:12px;background:#F7F9F6"><dt style="font-size:14px;color:#5B6470">Resultado</dt><dd style="margin:2px 0 0;font-weight:600;font-size:18px">Até 3 dias úteis</dd></div>
+        <div style="padding:16px;border-radius:12px;background:#F7F9F6"><dt style="font-size:14px;color:#5B6470">Particular</dt><dd style="margin:2px 0 0;font-weight:600;font-size:18px">R$ 180</dd></div>
+      </dl>
+      <div style="margin-top:28px;background:#FEF3C7;border:1px solid #F5D78A;border-radius:16px;padding:22px">
+        <h2 style="margin:0;display:flex;gap:10px;align-items:center;font-family:Poppins,sans-serif;font-weight:600;font-size:20px;color:#7A3A06"><span aria-hidden="true">⚠</span>Preparo</h2>
+        <ol style="margin:14px 0 0;padding-left:22px;font-size:18px;line-height:1.6">
+          <li>Jejum de 6 horas.</li>
+          <li>Beba 4 copos de água 1h antes.</li>
+          <li>Não urine até o exame.</li>
+        </ol>
+        <p style="margin:12px 0 0;font-size:14px;color:#7A3A06">Enviamos o preparo no seu WhatsApp quando você agenda.</p>
+      </div>
+      <h2 style="margin:36px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:22px">O que levar</h2>
+      <ul style="margin:12px 0 0;padding-left:22px;font-size:17px;line-height:1.7"><li>Documento com foto</li><li>Carteirinha do convênio</li><li>Pedido médico</li></ul>
+      <h2 style="margin:36px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:22px">Convênios</h2>
+      <p style="margin:8px 0 0;color:#5B6470">Aceito por todos os convênios atendidos e particular.</p>
+    </div>
+    <aside style="position:sticky;top:96px;background:rgba(255,255,255,.9);border:1px solid #E2E6E0;border-radius:20px;padding:24px;box-shadow:0 12px 40px rgba(31,42,31,.08)">
+      <p style="margin:0;font-size:14px;color:#5B6470">Próximo horário</p>
+      <p style="margin:2px 0 0;font-family:Poppins,sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em">Amanhã, 08:40</p>
+      <a href="Radius%20Agendamento.dc.html" style="margin-top:18px;min-height:56px;border-radius:10px;background:#3D7F0E;color:#fff;font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center;text-decoration:none" style-hover="color:#fff;background:#356F0C" style-active="transform:scale(.97)">Agendar este exame</a>
+      <a href="https://wa.me/5585989678732" target="_blank" rel="noopener" style="margin-top:8px;min-height:48px;border-radius:10px;border:1px solid #E2E6E0;color:#1F2A1F;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none">Tirar dúvidas no WhatsApp</a>
+    </aside>
+  </div>
+</main>
+</sc-if>
+
+<footer style="background:#1F2A1F;color:#E7ECE4;padding:{{ secPadSm }}">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px">
+    <div><div style="display:inline-flex;background:#fff;border-radius:12px;padding:10px 16px"><img src="radius-imagens/site/logoradius-transparente.png" alt="Radius – Clínica de Imagem" width="121" height="48" style="display:block;height:48px;width:auto"></img></div><p style="margin:16px 0 0;font-size:15px;color:#C9D1C5">Radius – Clínica de Imagem<br>R. Padre Valdevino, 317 – Aldeota<br>Fortaleza/CE · CEP 60135-040</p></div>
+    <div><p style="margin:0 0 10px;font-weight:600;color:#fff">Contato</p><p style="margin:0;font-size:15px;line-height:1.9;color:#C9D1C5">(85) 3201-1515<br>Ressonância (85) 3201-1520<br>WhatsApp (85) 98967-8732</p></div>
+    <div><p style="margin:0 0 10px;font-weight:600;color:#fff">Links</p><div style="display:flex;flex-direction:column;gap:6px;font-size:15px"><a href="Radius%20Agendamento.dc.html" style="color:#C9D1C5">Agendar exame</a><a href="https://naja.example" style="color:#C9D1C5">Resultados de exames</a><a href="#" style="color:#C9D1C5">Instagram</a><a href="#" style="color:#C9D1C5">Política de privacidade (LGPD)</a><a href="Radius%20Painel.dc.html" style="color:#C9D1C5">Acesso da equipe</a></div></div>
+    <div><p style="margin:0 0 10px;font-weight:600;color:#fff">Responsável técnico</p><p style="margin:0;font-size:15px;color:#C9D1C5">[Nome do responsável técnico]<br>CRM-CE [a definir] · RQE [a definir]</p></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5585989678732" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" style="position:fixed;right:20px;bottom:20px;z-index:40;height:60px;min-width:60px;padding:0 20px 0 16px;border-radius:999px;background:#1E7A3C;color:#fff;display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.22);transition:transform .2s cubic-bezier(.32,.72,0,1)" style-hover="transform:scale(1.04);color:#fff" style-active="transform:scale(.95)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"></path></svg><span style="display:{{ deskNav }}">WhatsApp</span></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  static EX = [
+    ['Ressonância Magnética','RM de Crânio',30,1],['Ressonância Magnética','RM de Joelho',30,1],['Ressonância Magnética','RM de Coluna Lombar',30,1],['Ressonância Magnética','RM de Pelve (endometriose profunda)',45,1],
+    ['Ultrassonografia','Ultrassonografia de Abdome Total',20,1],['Ultrassonografia','Ultrassonografia Transvaginal',20,0],['Ultrassonografia','Ultrassonografia de Mamas',20,0],['Ultrassonografia','Ultrassonografia de Tireoide',15,0],
+    ['Doppler','Doppler de Carótidas',30,0],['Elastografia','Elastografia Hepática (ARFI)',20,1],['Mamografia','Mamografia Digital',15,1],['Mamografia','Tomossíntese',20,1],
+    ['Radiologia Geral','Raio-X de Tórax',10,0],['Radiologia Geral','Raio-X de Coluna',10,0],['Densitometria','Densitometria Óssea',15,1],
+    ['Procedimentos','Punção/Biópsia guiada por US',40,1],['Procedimentos','Biópsia Prostática com Fusão',60,1]
+  ].map(([mod,name,dur,p]) => ({ mod, name, dur, needsPrep: !!p }));
+  // [nome, sigla, descrição, id do slot, legenda do placeholder, caminho da imagem, crédito]
+  // radius-imagens/site = fotos da clínica; radius-imagens/web = Wikimedia Commons (licenças livres, crédito obrigatório)
+  static MODS = [
+    ['Ressonância Magnética','RM','Imagens detalhadas de articulações, coluna e cérebro.','banner1','banner1.jpg (aparelho de RM Philips)','radius-imagens/site/banner1-recorte.jpg'],
+    ['Ultrassonografia','US','Abdome, tireoide, mamas e exames ginecológicos.','web-ultrassom','ultrassom.jpg','radius-imagens/web/ultrassom.jpg','Foto: Goleisureintl / Wikimedia Commons, CC BY 4.0'],
+    ['Radiologia Geral','RX','Raio-X rápido, sem agendamento demorado.','web-raio-x','raio-x.jpg','radius-imagens/web/raio-x.jpg','Foto: Rtstudents / Wikimedia Commons, CC BY-SA 3.0'],
+    ['Mamografia','MG','Mamografia digital e tomossíntese, com certificação CBR.','web-mamografia','mamografia.jpg','radius-imagens/web/mamografia.jpg','Foto: Bill Branson / NIH, domínio público'],
+    ['Densitometria','DO','Avaliação da saúde dos ossos.','web-densitometria','densitometria.jpg','radius-imagens/web/densitometria.jpg','Foto: Kevin / Wikimedia Commons, CC BY-SA 2.0'],
+    ['Doppler','DP','Fluxo sanguíneo de artérias e veias.','web-doppler','doppler.jpg','radius-imagens/web/doppler.jpg','Imagem: Mme Mim / Wikimedia Commons, CC BY-SA 4.0'],
+    ['Elastografia','EL','Avaliação do fígado sem agulha.','web-elastografia','elastografia.jpg','radius-imagens/web/elastografia.jpg','Foto: Goleisureintl / Wikimedia Commons, CC BY 4.0'],
+    ['Procedimentos','BX','Punções e biópsias guiadas por imagem.','web-biopsia','biopsia.jpg','radius-imagens/web/biopsia.jpg','Foto: Thirteen Of Clubs / Wikimedia Commons, CC BY-SA 2.0']
+  ];
+  static CHIP = { 'Ressonância': 'Ressonância Magnética', 'Ultrassom': 'Ultrassonografia', 'Raio-X': 'Radiologia Geral', 'Mamografia': 'Mamografia', 'Densitometria': 'Densitometria', 'Doppler': 'Doppler', 'Biópsias': 'Procedimentos' };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, view: 'home', mod: null, q: '', acIdx: 0, menu: false };
+  componentDidMount() { this._r = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this._r); this._r(); }
+  componentWillUnmount() { window.removeEventListener('resize', this._r); }
+  norm(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  openMod(mod) { this.setState({ view: 'list', mod, q: '', menu: false }); window.scrollTo({ top: 0 }); }
+  openDetail = () => { this.setState({ view: 'detail', q: '', menu: false }); window.scrollTo({ top: 0 }); };
+  renderVals() {
+    const s = this.state, mob = s.w < 860, E = Component.EX;
+    const nq = this.norm(s.q.trim());
+    const acList = nq.length >= 2 ? E.filter(e => this.norm(e.name + ' ' + e.mod).includes(nq)).slice(0, 6) : [];
+    const ac = acList.map((e, i) => {
+      const det = e.name === 'Ultrassonografia de Abdome Total';
+      return { ...e, active: i === s.acIdx, bg: i === s.acIdx ? '#EEF7E6' : 'transparent', cta: det ? 'Ver exame' : 'Agendar', href: det ? '#' : 'Radius%20Agendamento.dc.html', go: det ? (ev => { ev.preventDefault(); this.openDetail(); }) : null };
+    });
+    const nav = [['Exames', '#exames'], ['Convênios', '#convenios'], ['Estrutura', '#estrutura'], ['Quem somos', '#quem-somos'], ['Contato', '#contato']].map(([label, href]) => ({ label, href }));
+    const goHome = () => { if (s.view !== 'home') this.setState({ view: 'home', menu: false }); };
+    const mods = ['Todos', ...Component.MODS.map(m => m[0])];
+    return {
+      deskNav: mob ? 'none' : 'flex', mobNav: mob ? 'grid' : 'none', mobBlock: mob ? 'block' : 'none',
+      ctaShort: mob ? 'Agendar' : 'Agendar exame', menuOpen: s.menu, showMobMenu: mob && s.menu,
+      menuIcon: s.menu ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+      toggleMenu: () => this.setState({ menu: !s.menu }), closeMenu: () => this.setState({ menu: false, view: 'home' }), goHome,
+      nav, isHome: s.view === 'home', isList: s.view === 'list', isDetail: s.view === 'detail',
+      heroH: mob ? '620px' : '640px', heroPad: mob ? '120px 20px 40px' : '120px 24px 72px', h1Size: mob ? '32px' : '52px', leadSize: mob ? '17px' : '20px',
+      h2Size: mob ? '30px' : '44px', h1Detail: mob ? '32px' : '48px',
+      secPad: mob ? '56px 20px' : '104px 24px', secPadSm: mob ? '40px 20px' : '56px 24px', secPadTop0: mob ? '0 20px 56px' : '0 24px 104px', pagePad: mob ? '24px 20px 64px' : '40px 24px 96px',
+      galCols: mob ? '1fr 1fr' : '2fr 1fr 1fr', galRow: mob ? '160px' : '220px', galBig: mob ? '1 / -1' : 'auto', galBigRow: mob ? 'auto' : 'span 2',
+      contactCols: mob ? '1fr' : '1.4fr 1fr 0.8fr', detailCols: mob ? '1fr' : 'minmax(0,1fr) 340px',
+      q: s.q, onQ: e => this.setState({ q: e.target.value, acIdx: 0 }), ac, acOpen: nq.length >= 2, acEmpty: nq.length >= 2 && !ac.length,
+      onQKey: e => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); this.setState({ acIdx: Math.min(s.acIdx + 1, ac.length - 1) }); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); this.setState({ acIdx: Math.max(s.acIdx - 1, 0) }); }
+        else if (e.key === 'Escape') this.setState({ q: '' });
+        else if (e.key === 'Enter' && ac[s.acIdx]) { if (ac[s.acIdx].go) this.openDetail(); else window.location.href = 'Radius%20Agendamento.dc.html'; }
+      },
+      chips: Object.keys(Component.CHIP).map(label => ({ label, go: () => this.openMod(Component.CHIP[label]) })),
+      mods: Component.MODS.map(([name, abbr, desc, img, imgPh, src, credit]) => ({ name, abbr, desc, img: img || false, noImg: !img, imgPh: imgPh || '', src: src || '', credit: credit || '', go: () => this.openMod(name) })),
+      allExams: () => this.openMod(null),
+      convs: ['Unimed', 'Amil', 'Assefaz', 'Cafaz', 'Camed', 'Cassi', 'Conab', 'Famed', 'Geap', 'IPM', 'ISSEC', 'Postal Saúde', 'Saúde Caixa', 'PF Saúde', 'Saúde da Gente', 'SESC', 'Particular'].map(name => ({ name, bg: name === 'Particular' ? '#EEF7E6' : '#fff' })),
+      // Profissionais FICTÍCIOS para o protótipo: substituir pelo corpo clínico real
+      docs: [
+        ['Dra. Helena Vasconcelos', 'Radiologia mamária', '10421', '5532'],
+        ['Dr. Rafael Albuquerque', 'Ressonância magnética', '11807', '6110'],
+        ['Dra. Camila Bezerra', 'Ultrassonografia geral e obstétrica', '12954', '6874'],
+        ['Dr. Tiago Montenegro', 'Radiologia intervencionista', '09366', '4921'],
+        ['Dra. Luana Sampaio', 'Doppler vascular', '13512', '7203'],
+        ['Dr. Marcos Holanda', 'Densitometria e radiologia geral', '08745', '4458'],
+        ['Dra. Beatriz Linhares', 'Ressonância musculoesquelética', '14088', '7561'],
+        ['Dr. Felipe Aragão', 'Elastografia e ultrassonografia', '12230', '6392']
+      ].map(([name, spec, crm, rqe]) => ({ name, spec, ini: name.replace(/^Dra?\.\s*/, '').split(' ').map(w => w[0]).slice(0, 2).join(''), reg: 'CRM-CE ' + crm + ' · RQE ' + rqe })),
+      listTitle: s.mod || 'Todos os exames',
+      filterChips: mods.map(m => { const sel = (m === 'Todos' && !s.mod) || m === s.mod; return { label: m, sel, bg: sel ? '#3D7F0E' : '#fff', bd: sel ? '#3D7F0E' : '#D5DCD1', color: sel ? '#fff' : '#1F2A1F', go: () => this.setState({ mod: m === 'Todos' ? null : m }) }; }),
+      listExams: E.filter(e => !s.mod || e.mod === s.mod).map(e => ({ ...e, hasDetail: e.name === 'Ultrassonografia de Abdome Total', detail: this.openDetail })),
+      goUS: () => this.openMod('Ultrassonografia')
+    };
+  }
+}
+</script>
+</body>
+</html>

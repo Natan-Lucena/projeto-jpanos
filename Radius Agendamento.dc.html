@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Radius · Agendar exame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;background:#F7F9F6;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#3D7F0E}
+a:hover{color:#2F650A}
+button,input{font:inherit}
+:focus-visible{outline:3px solid #1D6FB8;outline-offset:2px}
+@keyframes rIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes rPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes rPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes rSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F7F9F6;color:#1F2A1F;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5">
+
+<sc-if value="{{ isIntro }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Agendar · Início" style="position:relative;min-height:100vh;display:flex;flex-direction:column;overflow:hidden">
+  <div style="position:absolute;inset:-40px;filter:blur(14px) saturate(105%)"><image-slot id="sala-espera-corredor" shape="rect" src="radius-imagens/google-maps/sala-espera-corredor.jpg" placeholder="sala-espera-corredor.jpg (fundo desfocado)"></image-slot></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,249,246,.35) 0%,rgba(247,249,246,.88) 55%,#F7F9F6 100%);pointer-events:none"></div>
+  <div style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:560px;width:100%;margin:0 auto">
+    <a href="Radius%20Site.dc.html" aria-label="Voltar ao site da Radius" style="display:inline-flex;background:#fff;border-radius:10px;padding:6px 10px"><img src="radius-imagens/site/logoradius-transparente.png" alt="Radius – Clínica de Imagem" width="101" height="40" style="display:block;height:40px;width:auto"></img></a>
+    <button onClick="{{ goMeus }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(31,42,31,.12);background:rgba(255,255,255,.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);font-weight:600;font-size:15px;color:#1F2A1F;cursor:pointer" style-active="transform:scale(.97)">Meus agendamentos</button>
+  </div>
+  <div style="position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;max-width:560px;width:100%;margin:0 auto;padding:24px 20px 32px;animation:rIn .5s cubic-bezier(.32,.72,0,1) both">
+    <p style="margin:0 0 8px;font-weight:600;color:#3D7F0E;font-size:15px">Clínica Radius · Fortaleza</p>
+    <h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:32px;line-height:1.12;letter-spacing:-0.02em;text-wrap:balance">Agende seu exame de imagem em poucos minutos.</h1>
+    <p style="margin:12px 0 0;color:#5B6470;font-size:17px;text-wrap:pretty">Escolha o exame, o horário e receba o preparo direto no WhatsApp.</p>
+    <div style="margin-top:24px;background:rgba(255,255,255,.8);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.6);border-radius:16px;padding:8px 16px;box-shadow:0 8px 32px rgba(31,42,31,.08)">
+      <div style="display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #E2E6E0"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:#EEF7E6;color:#3D7F0E;display:grid;place-items:center;font-weight:600;font-size:15px">1</span><span>Escolha o exame e o convênio</span></div>
+      <div style="display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #E2E6E0"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:#EEF7E6;color:#3D7F0E;display:grid;place-items:center;font-weight:600;font-size:15px">2</span><span>Escolha dia e horário</span></div>
+      <div style="display:flex;gap:14px;align-items:center;padding:12px 0"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:#EEF7E6;color:#3D7F0E;display:grid;place-items:center;font-weight:600;font-size:15px">3</span><span>Receba a confirmação e o preparo no WhatsApp</span></div>
+    </div>
+    <p style="margin:16px 0 0;font-size:15px;color:#5B6470">Tenha em mãos o pedido médico e a carteirinha do convênio. Leva cerca de 3 minutos.</p>
+    <button onClick="{{ start }}" style="margin-top:20px;width:100%;min-height:56px;border:0;border-radius:10px;background:#3D7F0E;color:#fff;font-weight:600;font-size:17px;cursor:pointer;transition:transform .1s ease-out" style-active="transform:scale(.97)" style-hover="background:#356F0C">Começar agendamento</button>
+    <a href="https://wa.me/5585989678732" target="_blank" rel="noopener" style="margin-top:12px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid #E2E6E0;background:#fff;color:#1F2A1F;font-weight:600;text-decoration:none">Prefiro falar no WhatsApp</a>
+    <a href="tel:+558532011515" style="margin-top:8px;min-height:44px;display:flex;align-items:center;justify-content:center;color:#3D7F0E;font-weight:600;text-decoration:none">Ligar: (85) 3201-1515</a>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showHeader }}" hint-placeholder-val="{{ false }}">
+<header style="position:sticky;top:0;z-index:20;background:rgba(247,249,246,.78);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(226,230,224,.7)">
+  <div style="max-width:560px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:8px">
+    <button onClick="{{ back }}" aria-label="Voltar" style="width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#3D7F0E;display:grid;place-items:center;cursor:pointer" style-hover="background:#EEF7E6" style-active="transform:scale(.92)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+    <div style="flex:1;min-width:0">
+      <div style="font-weight:600;font-size:16px;line-height:1.2">{{ headerTitle }}</div>
+      <div style="font-size:14px;color:#5B6470">{{ headerSub }}</div>
+    </div>
+    <a href="Radius%20Site.dc.html" aria-label="Site da Radius" style="display:flex;align-items:center;height:36px;flex:none"><img src="radius-imagens/site/logoradius-transparente.png" alt="Radius – Clínica de Imagem" width="91" height="36" style="display:block;height:36px;width:auto"></img></a>
+  </div>
+  <sc-if value="{{ isFlow }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:560px;margin:0 auto;padding:0 20px 10px">
+      <div role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="{{ step }}" aria-label="Progresso do agendamento" style="height:4px;border-radius:4px;background:#E2E6E0;overflow:hidden"><div style="height:100%;width:{{ progressPct }};background:#3D7F0E;border-radius:4px;transition:width .5s cubic-bezier(.32,.72,0,1)"></div></div>
+      <sc-if value="{{ hasSummary }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleSummary }}" aria-expanded="{{ summaryOpen }}" style="margin-top:8px;width:100%;min-height:44px;display:flex;align-items:center;gap:8px;border:1px solid #E2E6E0;background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left;color:#1F2A1F">
+          <span style="flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><strong style="font-weight:600">Resumo:</strong> {{ summaryLine }}</span>
+          <span style="font-size:14px;color:#3D7F0E;font-weight:600">{{ summaryToggleTxt }}</span>
+        </button>
+        <sc-if value="{{ summaryOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:6px;background:#fff;border:1px solid #E2E6E0;border-radius:10px;padding:4px 12px;animation:rIn .3s cubic-bezier(.32,.72,0,1) both">
+            <sc-for list="{{ summaryRows }}" as="r" hint-placeholder-count="2">
+              <div style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #F0F2EE;font-size:14px"><span style="width:84px;flex:none;color:#5B6470">{{ r.k }}</span><span style="font-weight:500">{{ r.v }}</span></div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </sc-if>
+    </div>
+  </sc-if>
+</header>
+</sc-if>
+
+<sc-if value="{{ isFlow }}" hint-placeholder-val="{{ false }}">
+<main style="max-width:560px;margin:0 auto;padding:24px 20px 160px">
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Passo 1 · Exame" style="animation:rIn .4s cubic-bezier(.32,.72,0,1) both">
+  <h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-0.02em">Qual exame você vai fazer?</h1>
+  <p style="margin:8px 0 20px;color:#5B6470">Confira o nome no seu pedido médico.</p>
+  <label for="exam-q" style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">Buscar exame</label>
+  <div style="position:relative">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6470" stroke-width="2" stroke-linecap="round" style="position:absolute;left:14px;top:16px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input id="exam-q" type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Ex.: joelho, abdome, mamografia" autocomplete="off" style="width:100%;height:52px;border:1px solid #CBD2C7;border-radius:10px;padding:0 14px 0 44px;font-size:16px;background:#fff;color:#1F2A1F"></input>
+  </div>
+  <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #E2E6E0;border-radius:12px;padding:10px 14px">
+    <label for="multi" style="font-size:15px;font-weight:500;cursor:pointer">Tenho mais de um exame no mesmo pedido <span style="display:block;color:#5B6470;font-weight:400;font-size:14px">Até 3 exames no mesmo horário</span></label>
+    <button id="multi" role="switch" aria-checked="{{ multi }}" onClick="{{ toggleMulti }}" style="flex:none;width:52px;height:32px;border-radius:999px;border:0;background:{{ multiBg }};position:relative;cursor:pointer;transition:background .25s"><span style="position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transform:{{ multiKnob }};transition:transform .35s cubic-bezier(.32,.72,0,1)"></span></button>
+  </div>
+  <sc-if value="{{ multiMax }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:10px 0 0;font-size:14px;color:#B45309;font-weight:500">Você já escolheu 3 exames, o máximo por agendamento.</p></sc-if>
+  <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:20px;background:#fff;border:1px solid #E2E6E0;border-radius:12px;padding:20px;text-align:center"><p style="margin:0;font-weight:600">Não encontramos “{{ q }}”.</p><p style="margin:6px 0 0;color:#5B6470;font-size:15px">Tente outro nome ou <a href="https://wa.me/5585989678732" target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.</p></div>
+  </sc-if>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+    <div style="margin-top:24px">
+      <h2 style="margin:0 0 8px;font-size:14px;font-weight:600;color:#5B6470;text-transform:uppercase;letter-spacing:.04em">{{ g.mod }}</h2>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ g.items }}" as="e" hint-placeholder-count="3">
+          <button onClick="{{ e.pick }}" aria-pressed="{{ e.sel }}" style="display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;background:{{ e.bg }};border:2px solid {{ e.bd }};border-radius:12px;padding:10px 14px;cursor:pointer;color:#1F2A1F;transition:background .2s,border-color .2s,transform .1s" style-active="transform:scale(.985)">
+            <span style="flex:1;min-width:0"><span style="display:block;font-weight:600">{{ e.name }}</span><span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px;font-size:14px;color:#5B6470"><span>{{ e.durTxt }}</span><sc-if value="{{ e.needsPrep }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:4px;background:#FEF3C7;color:#92400E;border-radius:999px;padding:1px 10px;font-weight:600;font-size:13px">⚠ Exige preparo</span></sc-if></span></span>
+            <span aria-hidden="true" style="flex:none;width:26px;height:26px;border-radius:50%;border:2px solid {{ e.bd }};background:{{ e.dot }};display:grid;place-items:center;color:#fff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Passo 2 · Convênio" style="animation:rIn .4s cubic-bezier(.32,.72,0,1) both">
+  <h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-0.02em">Como você vai pagar?</h1>
+  <p style="margin:8px 0 20px;color:#5B6470">Escolha seu convênio ou particular.</p>
+  <div role="radiogroup" aria-label="Forma de pagamento" style="display:flex;flex-direction:column;gap:8px">
+    <button role="radio" aria-checked="{{ partSel }}" onClick="{{ pickPart }}" style="display:flex;align-items:center;gap:12px;min-height:60px;text-align:left;background:{{ partBg }};border:2px solid {{ partBd }};border-radius:12px;padding:10px 14px;cursor:pointer;color:#1F2A1F" style-active="transform:scale(.985)">
+      <span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;border:2px solid {{ partBd }};display:grid;place-items:center"><span style="width:10px;height:10px;border-radius:50%;background:{{ partDot }}"></span></span>
+      <span style="flex:1"><span style="display:block;font-weight:600">Particular</span><span style="font-size:14px;color:#5B6470">Pix, cartão em até 4x ou dinheiro</span></span>
+    </button>
+    <sc-if value="{{ partSel }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border:1px solid #E2E6E0;border-radius:12px;padding:14px 16px;animation:rIn .3s cubic-bezier(.32,.72,0,1) both">
+        <sc-for list="{{ priceRows }}" as="p" hint-placeholder-count="1"><div style="display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:15px"><span>{{ p.name }}</span><span style="font-weight:600;white-space:nowrap">{{ p.price }}</span></div></sc-for>
+        <div style="display:flex;justify-content:space-between;border-top:1px solid #E2E6E0;margin-top:8px;padding-top:10px;font-weight:600"><span>Total</span><span>{{ priceTotal }}</span></div>
+        <p style="margin:8px 0 0;font-size:14px;color:#5B6470">Pagamento na clínica, no dia do exame: Pix, cartão em até 4x ou dinheiro.</p>
+      </div>
+    </sc-if>
+  </div>
+  <h2 style="margin:28px 0 8px;font-size:17px;font-weight:600">Convênios</h2>
+  <label for="conv-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar convênio</label>
+  <input id="conv-q" type="search" value="{{ convQ }}" onChange="{{ onConvQ }}" placeholder="Buscar convênio" style="width:100%;height:52px;border:1px solid #CBD2C7;border-radius:10px;padding:0 14px;font-size:16px;background:#fff;color:#1F2A1F"></input>
+  <sc-if value="{{ convAlertAuth }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="margin-top:12px;display:flex;gap:12px;background:#EAF2FB;border:1px solid #B9D3EE;border-radius:12px;padding:14px;color:#174F82;animation:rIn .3s both">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D6FB8" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+      <p style="margin:0;font-size:15px"><strong>Precisa de autorização.</strong> {{ authText }}</p>
+    </div>
+  </sc-if>
+  <sc-if value="{{ convAlertNo }}" hint-placeholder-val="{{ false }}">
+    <div role="alert" style="margin-top:12px;background:#FDECEA;border:1px solid #F2C4BF;border-radius:12px;padding:14px;color:#8A1B12;animation:rIn .3s both">
+      <p style="margin:0;font-size:15px"><strong>✕ Não coberto.</strong> {{ noCoverText }}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+        <button onClick="{{ pickPart }}" style="min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#3D7F0E;color:#fff;font-weight:600;cursor:pointer" style-active="transform:scale(.97)">Fazer como particular</button>
+        <a href="https://wa.me/5585989678732" target="_blank" rel="noopener" style="min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #E2E6E0;background:#fff;display:flex;align-items:center;font-weight:600;color:#1F2A1F;text-decoration:none">Fale conosco</a>
+      </div>
+    </div>
+  </sc-if>
+  <div role="radiogroup" aria-label="Convênios" style="margin-top:12px;background:#fff;border:1px solid #E2E6E0;border-radius:12px;overflow:hidden">
+    <sc-for list="{{ convList }}" as="c" hint-placeholder-count="6">
+      <button role="radio" aria-checked="{{ c.sel }}" onClick="{{ c.pick }}" style="display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;background:{{ c.bg }};border:0;border-bottom:1px solid #F0F2EE;padding:8px 16px;cursor:pointer;color:#1F2A1F;font-size:16px">
+        <span aria-hidden="true" style="width:22px;height:22px;flex:none;border-radius:50%;border:2px solid {{ c.bd }};display:grid;place-items:center"><span style="width:10px;height:10px;border-radius:50%;background:{{ c.dot }}"></span></span>
+        <span style="font-weight:500">{{ c.name }}</span>
+      </button>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Passo 3 · Data e horário" style="animation:rIn .4s cubic-bezier(.32,.72,0,1) both">
+  <h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-0.02em">Escolha dia e horário</h1>
+  <p style="margin:8px 0 20px;color:#5B6470">Duração estimada: {{ totalDur }}. Você é atendido no horário marcado.</p>
+  <sc-if value="{{ conflict }}" hint-placeholder-val="{{ false }}">
+    <div role="alert" style="margin-bottom:16px;display:flex;gap:12px;background:#FEF3C7;border:1px solid #F5D78A;border-radius:12px;padding:14px;color:#7A3A06;animation:rIn .3s both"><span aria-hidden="true" style="font-size:18px">⚠</span><p style="margin:0;font-size:15px"><strong>Ops, alguém acabou de reservar este horário.</strong> Escolha outro.</p></div>
+  </sc-if>
+  <button onClick="{{ pickNext }}" style="width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:#EEF7E6;border:1px solid #CFE6B8;border-radius:12px;padding:14px 16px;cursor:pointer;color:#1F2A1F" style-active="transform:scale(.985)">
+    <span aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:50%;background:#3D7F0E;color:#fff;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span>
+    <span style="flex:1"><span style="display:block;font-size:14px;color:#3D7F0E;font-weight:600">Próximo horário disponível</span><span style="display:block;font-weight:600;font-size:17px">amanhã, 08:40</span></span>
+    <span style="font-weight:600;color:#3D7F0E;font-size:15px">Escolher</span>
+  </button>
+  <div style="margin-top:16px;background:#fff;border:1px solid #E2E6E0;border-radius:12px;padding:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <button onClick="{{ prevMonth }}" aria-label="Mês anterior" disabled="{{ prevDisabled }}" style="width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#3D7F0E;cursor:pointer;font-size:22px" style-hover="background:#EEF7E6">‹</button>
+      <h2 id="cal-title" aria-live="polite" style="margin:0;font-size:17px;font-weight:600">{{ monthLabel }}</h2>
+      <button onClick="{{ nextMonth }}" aria-label="Próximo mês" disabled="{{ nextDisabled }}" style="width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#3D7F0E;cursor:pointer;font-size:22px" style-hover="background:#EEF7E6">›</button>
+    </div>
+    <div aria-hidden="true" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:13px;font-weight:600;color:#5B6470;padding-bottom:4px">
+      <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+    </div>
+    <div role="grid" aria-labelledby="cal-title" onKeyDown="{{ calKey }}" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
+      <sc-for list="{{ cells }}" as="d" hint-placeholder-count="35">
+        <button data-key="{{ d.key }}" role="gridcell" aria-label="{{ d.aria }}" aria-selected="{{ d.selected }}" aria-disabled="{{ d.disabled }}" tabIndex="{{ d.tab }}" onClick="{{ d.pick }}" style="height:44px;border-radius:999px;border:{{ d.border }};background:{{ d.bg }};color:{{ d.color }};font-weight:{{ d.weight }};font-size:15px;cursor:{{ d.cursor }};visibility:{{ d.vis }};transition:background .2s,transform .1s;padding:0" style-active="transform:scale(.92)">{{ d.label }}</button>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid #F0F2EE;font-size:13px;color:#5B6470">
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#EEF7E6;border:1px solid #CFE6B8"></span>Com horários</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#3D7F0E"></span>Selecionado</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="color:#A3AAA0;text-decoration:line-through">12</span>Indisponível</span>
+    </div>
+  </div>
+  <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:24px" aria-live="polite">
+      <h2 style="margin:0 0 12px;font-size:17px;font-weight:600">Horários para {{ dateLong }}</h2>
+      <sc-if value="{{ loadingSlots }}" hint-placeholder-val="{{ false }}">
+        <div aria-label="Carregando horários" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px">
+          <sc-for list="{{ skel }}" as="k" hint-placeholder-count="8"><div style="height:44px;border-radius:999px;background:#E6EAE3;animation:rPulse 1.2s ease-in-out infinite"></div></sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ slotsEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border:1px solid #E2E6E0;border-radius:12px;padding:20px;text-align:center">
+          <p style="margin:0;font-weight:600">Sem horários neste dia.</p>
+          <p style="margin:6px 0 14px;color:#5B6470;font-size:15px">Tente outra data ou entre na lista de espera.</p>
+          <sc-if value="{{ waitlisted }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0;color:#3D7F0E;font-weight:600">✓ Você está na lista de espera. Avisamos no WhatsApp se abrir uma vaga.</p></sc-if>
+          <sc-if value="{{ notWaitlisted }}" hint-placeholder-val="{{ true }}"><button onClick="{{ joinWait }}" style="min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #3D7F0E;background:#fff;color:#3D7F0E;font-weight:600;cursor:pointer" style-active="transform:scale(.97)">Entrar na lista de espera</button></sc-if>
+        </div>
+      </sc-if>
+      <sc-for list="{{ periods }}" as="p" hint-placeholder-count="2">
+        <div style="margin-bottom:16px">
+          <h3 style="margin:0 0 8px;font-size:14px;font-weight:600;color:#5B6470">{{ p.label }}</h3>
+          <div role="radiogroup" aria-label="{{ p.label }}" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px">
+            <sc-for list="{{ p.slots }}" as="t" hint-placeholder-count="6">
+              <button role="radio" aria-checked="{{ t.sel }}" onClick="{{ t.pick }}" style="min-height:44px;border-radius:999px;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.color }};font-weight:600;font-size:15px;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s,transform .1s" style-active="transform:scale(.94)">{{ t.time }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Passo 4 · Seus dados" style="animation:rIn .4s cubic-bezier(.32,.72,0,1) both">
+  <h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-0.02em">Seus dados</h1>
+  <p style="margin:8px 0 20px;color:#5B6470">Se você já fez exame com a gente, preenchemos tudo pelo CPF.</p>
+  <sc-if value="{{ prefilled }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="margin-bottom:16px;display:flex;gap:10px;align-items:center;background:#EEF7E6;border:1px solid #CFE6B8;border-radius:12px;padding:12px 14px;color:#2F650A;font-size:15px;animation:rIn .3s both"><span aria-hidden="true">✓</span><span><strong>Encontramos seu cadastro.</strong> Confira os dados abaixo.</span></div>
+  </sc-if>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <sc-for list="{{ fields }}" as="f" hint-placeholder-count="5">
+      <div>
+        <label for="{{ f.id }}" style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">{{ f.label }} <span style="font-weight:400;color:#5B6470">{{ f.opt }}</span></label>
+        <input id="{{ f.id }}" value="{{ f.value }}" onChange="{{ f.on }}" inputMode="{{ f.mode }}" autoComplete="{{ f.ac }}" placeholder="{{ f.ph }}" aria-invalid="{{ f.invalid }}" aria-describedby="{{ f.descId }}" style="width:100%;height:52px;border:{{ f.border }};border-radius:10px;padding:0 14px;font-size:17px;background:#fff;color:#1F2A1F"></input>
+        <sc-if value="{{ f.err }}" hint-placeholder-val="{{ false }}"><p id="{{ f.descId }}" style="margin:6px 0 0;color:#B42318;font-size:14px;font-weight:500">✕ {{ f.err }}</p></sc-if>
+        <sc-if value="{{ f.hint }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;color:#5B6470;font-size:14px">{{ f.hint }}</p></sc-if>
+      </div>
+    </sc-for>
+    <div>
+      <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:12px 14px;background:#fff;border:{{ consentBorder }};border-radius:12px">
+        <input type="checkbox" checked="{{ consent }}" onChange="{{ toggleConsent }}" aria-invalid="{{ consentInvalid }}" style="width:22px;height:22px;margin:1px 0 0;accent-color:#3D7F0E;flex:none"></input>
+        <span style="font-size:15px">Autorizo a Clínica Radius a usar meus dados para agendar e me enviar avisos pelo WhatsApp, conforme a <a href="#" style="font-weight:600">Política de Privacidade (LGPD)</a>.</span>
+      </label>
+      <sc-if value="{{ consentErr }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;color:#B42318;font-size:14px;font-weight:500">✕ Para continuar, marque a autorização.</p></sc-if>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Passo 5 · Pedido médico" style="animation:rIn .4s cubic-bezier(.32,.72,0,1) both">
+  <h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-0.02em">Pedido médico</h1>
+  <p style="margin:8px 0 20px;color:#5B6470">Envie uma foto ou PDF. Assim adiantamos a conferência e a autorização do convênio.</p>
+  <sc-if value="{{ noUpload }}" hint-placeholder-val="{{ true }}">
+    <label for="file" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:180px;border:2px dashed {{ dropBd }};border-radius:12px;background:#fff;cursor:pointer;text-align:center;padding:20px;transition:transform .1s" style-active="transform:scale(.985)">
+      <sc-if value="{{ uploading }}" hint-placeholder-val="{{ false }}"><span aria-label="Enviando" style="width:32px;height:32px;border-radius:50%;border:3px solid #E2E6E0;border-top-color:#3D7F0E;animation:rSpin .8s linear infinite"></span><span style="font-weight:600">Enviando…</span></sc-if>
+      <sc-if value="{{ notUploading }}" hint-placeholder-val="{{ true }}">
+        <span aria-hidden="true" style="width:52px;height:52px;border-radius:50%;background:#EEF7E6;color:#3D7F0E;display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
+        <span style="font-weight:600;font-size:17px">Tirar foto ou escolher arquivo</span>
+        <span style="font-size:14px;color:#5B6470">JPG, PNG ou PDF · até 10 MB</span>
+      </sc-if>
+    </label>
+    <input id="file" type="file" accept="image/*,application/pdf" onChange="{{ onFile }}" style="position:absolute;width:1px;height:1px;opacity:0"></input>
+  </sc-if>
+  <sc-if value="{{ uploadErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:10px 0 0;color:#B42318;font-size:15px;font-weight:500">✕ {{ uploadErr }}</p></sc-if>
+  <sc-if value="{{ hasUpload }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:1px solid #E2E6E0;border-radius:12px;overflow:hidden;animation:rIn .35s both">
+      <sc-if value="{{ uploadIsImg }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="Pré-visualização do pedido médico" style="width:100%;height:320px;background-color:#F0F2EE;background-image:{{ uploadBg }};background-size:contain;background-repeat:no-repeat;background-position:center"></div></sc-if>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+        <span aria-hidden="true" style="width:32px;height:32px;border-radius:50%;background:#3D7F0E;color:#fff;display:grid;place-items:center;animation:rPop .45s both">✓</span>
+        <span style="flex:1;min-width:0"><span style="display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ uploadName }}</span><span style="font-size:14px;color:#5B6470">Enviado · {{ uploadSize }}</span></span>
+        <button onClick="{{ removeUpload }}" style="min-height:44px;padding:0 12px;border:0;background:transparent;color:#B42318;font-weight:600;cursor:pointer">Remover</button>
+      </div>
+    </div>
+  </sc-if>
+  <div style="display:flex;align-items:center;gap:12px;margin:20px 0;color:#5B6470;font-size:14px"><span style="flex:1;height:1px;background:#E2E6E0"></span>ou<span style="flex:1;height:1px;background:#E2E6E0"></span></div>
+  <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:14px;background:{{ bringBg }};border:2px solid {{ bringBd }};border-radius:12px">
+    <input type="checkbox" checked="{{ bring }}" onChange="{{ toggleBring }}" style="width:22px;height:22px;margin:1px 0 0;accent-color:#3D7F0E;flex:none"></input>
+    <span><span style="display:block;font-weight:600">Vou levar no dia</span><span style="font-size:14px;color:#5B6470">Traga o pedido original. Se o convênio exigir autorização, o exame pode atrasar.</span></span>
+  </label>
+</section>
+</sc-if>
+
+<sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Passo 6 · Revisão" style="animation:rIn .4s cubic-bezier(.32,.72,0,1) both">
+  <h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-0.02em">Confira e confirme</h1>
+  <p style="margin:8px 0 20px;color:#5B6470">Está tudo certo? Você pode alterar qualquer item.</p>
+  <div style="background:#FEF3C7;border:1px solid #F5D78A;border-radius:16px;padding:18px;margin-bottom:16px">
+    <div style="display:flex;align-items:center;gap:10px;color:#7A3A06"><span aria-hidden="true" style="font-size:20px">⚠</span><h2 style="margin:0;font-family:Poppins,sans-serif;font-size:19px;font-weight:600;letter-spacing:-0.01em">Preparo do exame</h2></div>
+    <sc-for list="{{ preps }}" as="p" hint-placeholder-count="1">
+      <div style="margin-top:12px"><p style="margin:0;font-size:14px;font-weight:600;color:#7A3A06">{{ p.name }}</p><p style="margin:2px 0 0;font-size:18px;font-weight:500;line-height:1.45;color:#1F2A1F">{{ p.prep }}</p></div>
+    </sc-for>
+    <p style="margin:12px 0 0;font-size:14px;color:#7A3A06">Também enviamos este preparo no seu WhatsApp.</p>
+  </div>
+  <div style="background:#fff;border:1px solid #E2E6E0;border-radius:12px;padding:4px 16px">
+    <sc-for list="{{ reviewRows }}" as="r" hint-placeholder-count="5">
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #F0F2EE">
+        <div style="flex:1;min-width:0"><div style="font-size:14px;color:#5B6470">{{ r.k }}</div><div style="font-weight:600">{{ r.v }}</div><sc-if value="{{ r.note }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#1D6FB8;margin-top:2px">{{ r.note }}</div></sc-if></div>
+        <button onClick="{{ r.edit }}" aria-label="{{ r.aria }}" style="min-height:44px;padding:0 8px;border:0;background:transparent;color:#3D7F0E;font-weight:600;cursor:pointer">Alterar</button>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<p style="margin:32px 0 0;text-align:center;font-size:15px"><a href="https://wa.me/5585989678732" target="_blank" rel="noopener" style="color:#5B6470">Prefere agendar pelo WhatsApp?</a></p>
+</main>
+
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(247,249,246,.8);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-top:1px solid rgba(226,230,224,.8)">
+  <div style="max-width:560px;margin:0 auto;padding:12px 20px 20px">
+    <sc-if value="{{ stepErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0 0 8px;color:#B42318;font-size:14px;font-weight:500;text-align:center">✕ {{ stepErr }}</p></sc-if>
+    <button onClick="{{ next }}" style="width:100%;min-height:56px;border:0;border-radius:10px;background:#3D7F0E;color:#fff;font-weight:600;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s ease-out" style-active="transform:scale(.97)" style-hover="background:#356F0C">
+      <sc-if value="{{ confirming }}" hint-placeholder-val="{{ false }}"><span style="width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:rSpin .8s linear infinite"></span></sc-if>
+      {{ ctaLabel }}
+    </button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="Agendamento confirmado" style="max-width:560px;margin:0 auto;padding:32px 20px 48px">
+  <div style="text-align:center">
+    <div aria-hidden="true" style="width:80px;height:80px;margin:0 auto;border-radius:50%;background:#3D7F0E;color:#fff;display:grid;place-items:center;animation:rPop .6s cubic-bezier(.32,.72,0,1) both;box-shadow:0 0 0 10px #EEF7E6"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+    <h1 style="margin:24px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-0.02em">Agendamento confirmado!</h1>
+    <p style="margin:10px auto 0;max-width:420px;color:#5B6470;font-size:17px;text-wrap:pretty">Enviamos a confirmação e o preparo para o seu WhatsApp. Vamos lembrar você 24h antes.</p>
+  </div>
+  <div style="margin-top:28px;background:#fff;border:1px solid #E2E6E0;border-radius:16px;box-shadow:0 4px 24px rgba(31,42,31,.06);overflow:hidden;animation:rIn .5s .15s both">
+    <div style="padding:18px 18px 6px">
+      <div style="font-size:14px;color:#5B6470">{{ examNames }}</div>
+      <div style="font-family:Poppins,sans-serif;font-size:26px;font-weight:600;letter-spacing:-0.02em;margin-top:2px">{{ dateLongCap }} · {{ time }}</div>
+      <div style="font-size:15px;margin-top:6px">Clínica Radius — R. Padre Valdevino, 317, Aldeota, Fortaleza/CE</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 18px 18px">
+      <button onClick="{{ addCal }}" style="min-height:48px;border-radius:10px;border:1px solid #E2E6E0;background:#fff;color:#1F2A1F;font-weight:600;cursor:pointer" style-active="transform:scale(.97)">Adicionar ao calendário</button>
+      <a href="https://maps.google.com/?q=R.+Padre+Valdevino,+317,+Aldeota,+Fortaleza" target="_blank" rel="noopener" style="min-height:48px;border-radius:10px;border:1px solid #E2E6E0;background:#fff;color:#1F2A1F;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none">Como chegar</a>
+    </div>
+    <div style="display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;padding:14px 18px;background:#F7F9F6;border-top:1px solid #E2E6E0">
+      <div style="height:150px"><image-slot id="entrada-placa" radius="10" src="radius-imagens/google-maps/entrada-placa.jpg" placeholder="entrada-placa.jpg"></image-slot></div>
+      <div><div style="font-weight:600">Procure esta placa na entrada</div><div style="font-size:14px;color:#5B6470;margin-top:4px">Estacionamento próprio no local. Tem café de cortesia na recepção.</div></div>
+    </div>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:12px;background:#EEF7E6;border-radius:12px;padding:14px 16px">
+    <span aria-hidden="true" style="color:#3D7F0E;font-weight:700">i</span>
+    <p style="margin:0;font-size:15px">Chegue 15 minutos antes, com documento com foto, carteirinha e pedido médico.</p>
+  </div>
+  <h2 style="margin:32px 0 12px;font-size:15px;font-weight:600;color:#5B6470">Mensagem enviada no seu WhatsApp</h2>
+  <div style="background:#ECE5DD;border-radius:16px;padding:16px">
+    <div style="max-width:88%;background:#fff;border-radius:4px 12px 12px 12px;padding:10px 12px;font-size:15px;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.08)">
+      <div>Olá, {{ firstName }}! Seu exame está confirmado ✅</div>
+      <div>📋 {{ examNames }}</div>
+      <div>📅 {{ dateShort }} às {{ time }}</div>
+      <div>📍 Clínica Radius — R. Padre Valdevino, 317, Aldeota</div>
+      <sc-for list="{{ preps }}" as="p" hint-placeholder-count="1"><div>⚠️ Preparo: {{ p.prepLower }}</div></sc-for>
+      <div style="margin-top:6px">Responda 1 para confirmar presença ou 2 para remarcar.</div>
+      <div style="text-align:right;font-size:12px;color:#667">08:12 ✓✓</div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:28px">
+    <button onClick="{{ goMeusList }}" style="min-height:56px;border:0;border-radius:10px;background:#3D7F0E;color:#fff;font-weight:600;font-size:17px;cursor:pointer" style-active="transform:scale(.97)">Ver meus agendamentos</button>
+    <button onClick="{{ restart }}" style="min-height:52px;border-radius:10px;border:1px solid #E2E6E0;background:#fff;color:#1F2A1F;font-weight:600;font-size:16px;cursor:pointer" style-active="transform:scale(.97)">Agendar outro exame</button>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{ isMeus }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="Meus agendamentos" style="max-width:560px;margin:0 auto;padding:24px 20px 48px">
+  <sc-if value="{{ meusCpf }}" hint-placeholder-val="{{ false }}">
+    <section style="animation:rIn .4s both">
+      <h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-0.02em">Meus agendamentos</h1>
+      <p style="margin:8px 0 20px;color:#5B6470">Sem senha: informe seu CPF e enviamos um código no WhatsApp.</p>
+      <label for="m-cpf" style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">CPF</label>
+      <input id="m-cpf" value="{{ mCpf }}" onChange="{{ onMCpf }}" inputMode="numeric" placeholder="000.000.000-00" aria-invalid="{{ mErrBool }}" style="width:100%;height:52px;border:1px solid #CBD2C7;border-radius:10px;padding:0 14px;font-size:17px;background:#fff"></input>
+      <sc-if value="{{ mErr }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;color:#B42318;font-size:14px;font-weight:500">✕ {{ mErr }}</p></sc-if>
+      <p style="margin:6px 0 0;color:#5B6470;font-size:14px">Para testar, use 123.456.789-09</p>
+      <button onClick="{{ sendCode }}" style="margin-top:20px;width:100%;min-height:56px;border:0;border-radius:10px;background:#3D7F0E;color:#fff;font-weight:600;font-size:17px;cursor:pointer" style-active="transform:scale(.97)">Enviar código</button>
+      <div style="display:flex;justify-content:center;gap:16px;margin-top:12px;font-size:15px"><span style="color:#5B6470">Código por</span><strong style="color:#3D7F0E">WhatsApp</strong><span style="color:#5B6470">ou</span><button onClick="{{ sendCode }}" style="border:0;background:none;color:#3D7F0E;font-weight:600;padding:0;cursor:pointer;text-decoration:underline">SMS</button></div>
+    </section>
+  </sc-if>
+  <sc-if value="{{ meusCode }}" hint-placeholder-val="{{ false }}">
+    <section style="animation:rIn .4s both">
+      <h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-0.02em">Digite o código</h1>
+      <p style="margin:8px 0 20px;color:#5B6470">Enviamos 6 números para o WhatsApp terminado em 3456.</p>
+      <label for="m-code" style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">Código</label>
+      <input id="m-code" value="{{ mCode }}" onChange="{{ onMCode }}" inputMode="numeric" autoComplete="one-time-code" maxLength="6" placeholder="••••••" style="width:100%;height:60px;border:1px solid #CBD2C7;border-radius:10px;padding:0 14px;font-size:28px;letter-spacing:.4em;text-align:center;font-variant-numeric:tabular-nums;background:#fff"></input>
+      <sc-if value="{{ mErr }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;color:#B42318;font-size:14px;font-weight:500">✕ {{ mErr }}</p></sc-if>
+      <p style="margin:6px 0 0;color:#5B6470;font-size:14px">Para testar, use 123456</p>
+      <button onClick="{{ checkCode }}" style="margin-top:20px;width:100%;min-height:56px;border:0;border-radius:10px;background:#3D7F0E;color:#fff;font-weight:600;font-size:17px;cursor:pointer" style-active="transform:scale(.97)">Entrar</button>
+    </section>
+  </sc-if>
+  <sc-if value="{{ meusList }}" hint-placeholder-val="{{ false }}">
+    <section style="animation:rIn .4s both">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+        <h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-0.02em">Olá, {{ firstName }}</h1>
+        <button onClick="{{ restart }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:0;background:#EEF7E6;color:#2F650A;font-weight:600;cursor:pointer;white-space:nowrap" style-active="transform:scale(.96)">+ Novo</button>
+      </div>
+      <sc-for list="{{ apptGroups }}" as="g" hint-placeholder-count="2">
+        <h2 style="margin:28px 0 10px;font-size:14px;font-weight:600;color:#5B6470;text-transform:uppercase;letter-spacing:.04em">{{ g.label }}</h2>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ g.items }}" as="a" hint-placeholder-count="2">
+            <article style="background:#fff;border:1px solid #E2E6E0;border-radius:12px;padding:16px;opacity:{{ a.op }}">
+              <div style="display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;background:{{ a.stBg }};color:{{ a.stColor }}"><span aria-hidden="true">{{ a.stIcon }}</span>{{ a.status }}</div>
+              <div style="font-weight:600;font-size:17px;margin-top:8px">{{ a.exam }}</div>
+              <div style="color:#5B6470;font-size:15px">{{ a.when }} · {{ a.conv }}</div>
+              <sc-if value="{{ a.actions }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #F0F2EE">
+                  <button onClick="{{ a.resched }}" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #E2E6E0;background:#fff;color:#1F2A1F;font-weight:600;cursor:pointer" style-active="transform:scale(.97)">Remarcar</button>
+                  <button onClick="{{ a.prep }}" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #E2E6E0;background:#fff;color:#1F2A1F;font-weight:600;cursor:pointer" style-active="transform:scale(.97)">Ver preparo</button>
+                  <button onClick="{{ a.cancel }}" style="min-height:44px;padding:0 14px;border-radius:10px;border:0;background:transparent;color:#B42318;font-weight:600;cursor:pointer" style-active="transform:scale(.97)">Cancelar</button>
+                </div>
+              </sc-if>
+            </article>
+          </sc-for>
+        </div>
+      </sc-for>
+      <p style="margin:28px 0 0;text-align:center;font-size:15px"><a href="https://naja.example" target="_blank" rel="noopener">Resultados de exames: acessar portal NAJA ↗</a></p>
+    </section>
+  </sc-if>
+</main>
+</sc-if>
+
+<div onClick="{{ closeSheet }}" style="position:fixed;inset:0;z-index:50;background:rgba(20,28,20,.42);opacity:{{ scrimOp }};pointer-events:{{ scrimPE }};transition:opacity .35s ease"></div>
+<div ref="{{ sheetRef }}" role="dialog" aria-modal="true" aria-hidden="{{ sheetHidden }}" aria-label="{{ sheetTitle }}" style="position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;z-index:51;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.15);transform:{{ sheetTf }};transition:transform .5s cubic-bezier(.32,.72,0,1);padding:0 20px 28px;touch-action:none">
+  <div onPointerDown="{{ dragStart }}" onPointerMove="{{ dragMove }}" onPointerUp="{{ dragEnd }}" onPointerCancel="{{ dragEnd }}" style="padding:10px 0 14px;cursor:grab;display:flex;justify-content:center"><span style="width:40px;height:5px;border-radius:5px;background:#D5DAD2"></span></div>
+  <sc-if value="{{ sheetCancel }}" hint-placeholder-val="{{ false }}">
+    <h2 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:22px;letter-spacing:-0.01em">Cancelar agendamento?</h2>
+    <p style="margin:8px 0 0;font-size:16px"><strong>{{ sheetAppt.exam }}</strong><br>{{ sheetAppt.when }}</p>
+    <div style="margin-top:14px;background:#F7F9F6;border-radius:12px;padding:12px 14px;font-size:15px;color:#1F2A1F">Cancelamentos são gratuitos até 24h antes do exame. Depois disso, fale com a recepção.</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:20px">
+      <button onClick="{{ confirmCancel }}" style="min-height:52px;border:0;border-radius:10px;background:#B42318;color:#fff;font-weight:600;font-size:16px;cursor:pointer" style-active="transform:scale(.97)">Sim, cancelar</button>
+      <button onClick="{{ closeSheet }}" style="min-height:52px;border-radius:10px;border:1px solid #E2E6E0;background:#fff;color:#1F2A1F;font-weight:600;font-size:16px;cursor:pointer" style-active="transform:scale(.97)">Manter agendamento</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ sheetPrep }}" hint-placeholder-val="{{ false }}">
+    <h2 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:22px;letter-spacing:-0.01em">Preparo</h2>
+    <p style="margin:4px 0 0;color:#5B6470">{{ sheetAppt.exam }}</p>
+    <div style="margin-top:14px;background:#FEF3C7;border:1px solid #F5D78A;border-radius:12px;padding:14px 16px;font-size:18px;font-weight:500">{{ sheetAppt.prep }}</div>
+    <button onClick="{{ closeSheet }}" style="margin-top:20px;width:100%;min-height:52px;border:0;border-radius:10px;background:#3D7F0E;color:#fff;font-weight:600;font-size:16px;cursor:pointer" style-active="transform:scale(.97)">Entendi</button>
+  </sc-if>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  static EX = [
+    ['rm-cranio','Ressonância Magnética','RM de Crânio',30,'Retire objetos metálicos. Informe se usa marca-passo ou tem implantes.',650],
+    ['rm-joelho','Ressonância Magnética','RM de Joelho',30,'Retire objetos metálicos (brincos, relógio, piercings).',600],
+    ['rm-lombar','Ressonância Magnética','RM de Coluna Lombar',30,'Retire objetos metálicos (brincos, relógio, piercings).',650],
+    ['rm-pelve','Ressonância Magnética','RM de Pelve (endometriose profunda)',45,'Preparo intestinal específico. Enviaremos as instruções completas no WhatsApp.',900],
+    ['us-abd','Ultrassonografia','Ultrassonografia de Abdome Total',20,'Jejum de 6 horas. Beba 4 copos de água 1h antes e não urine.',180],
+    ['us-tv','Ultrassonografia','Ultrassonografia Transvaginal',20,null,160],
+    ['us-mamas','Ultrassonografia','Ultrassonografia de Mamas',20,null,160],
+    ['us-tir','Ultrassonografia','Ultrassonografia de Tireoide',15,null,150],
+    ['dop-car','Doppler','Doppler de Carótidas',30,null,250],
+    ['elasto','Elastografia','Elastografia Hepática (ARFI)',20,'Jejum de 4 horas.',300],
+    ['mamo','Mamografia','Mamografia Digital',15,'Não use desodorante, talco ou creme nas axilas e mamas no dia.',140],
+    ['tomo','Mamografia','Tomossíntese',20,'Não use desodorante, talco ou creme nas axilas e mamas no dia.',280],
+    ['rx-tor','Radiologia Geral','Raio-X de Tórax',10,null,80],
+    ['rx-col','Radiologia Geral','Raio-X de Coluna',10,null,90],
+    ['dens','Densitometria','Densitometria Óssea',15,'Não tome cálcio nas 24 horas antes do exame.',150],
+    ['puncao','Procedimentos','Punção/Biópsia guiada por US',40,'Avaliação prévia obrigatória. Venha com um acompanhante.',null],
+    ['bx-prost','Procedimentos','Biópsia Prostática com Fusão',60,'Preparo e medicação conforme orientação médica. Enviaremos as instruções.',null]
+  ].map(([id,mod,name,dur,prep,price]) => ({id,mod,name,dur,prep,price}));
+  static CONVS = ['Unimed','Amil','Assefaz','Cafaz','Camed','Cassi','Conab','Famed','Geap','IPM','ISSEC','Postal Saúde','Saúde Caixa','PF Saúde','Saúde da Gente','SESC'];
+  static AUTH = ['Ressonância Magnética','Procedimentos','Elastografia'];
+  static NOCOVER = {'Saúde da Gente':['Ressonância Magnética','Procedimentos','Elastografia'],'SESC':['Ressonância Magnética','Procedimentos']};
+  static WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  static WDL = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  static MON = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+  state = {
+    view: 'intro', step: 1, q: '', sel: [], multi: false, conv: null, convQ: '',
+    ym: [2026, 11], date: null, time: null, loadingSlots: false, taken: {}, conflict: false, hotUsed: false, waitlist: {},
+    form: { cpf: '', name: '', birth: '', phone: '', email: '', card: '' }, consent: false, showErr: false, prefilled: false,
+    upload: null, uploadErr: '', uploading: false, bring: false,
+    summaryOpen: false, confirming: false, stepErr: '',
+    meus: 'cpf', mCpf: '', mCode: '', mErr: '', mName: '',
+    sheet: null,
+    appts: [
+      { id: 'a2', exam: 'RM de Joelho', date: '2027-01-05', time: '14:20', conv: 'Unimed', status: 'auth', prep: 'Retire objetos metálicos (brincos, relógio, piercings).', ids: ['rm-joelho'] },
+      { id: 'a3', exam: 'Mamografia Digital', date: '2026-11-12', time: '09:00', conv: 'Unimed', status: 'done', prep: '', ids: ['mamo'] },
+      { id: 'a4', exam: 'Raio-X de Tórax', date: '2026-10-03', time: '10:20', conv: 'Unimed', status: 'cancel', prep: '', ids: ['rx-tor'] }
+    ]
+  };
+  sheetRef = React.createRef();
+
+  componentDidMount() {
+    this._esc = e => { if (e.key === 'Escape' && this.state.sheet) this.closeSheet(); };
+    window.addEventListener('keydown', this._esc);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._esc); }
+
+  norm(s) { return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  pad(n) { return String(n).padStart(2, '0'); }
+  key(y, m, d) { return y + '-' + this.pad(m + 1) + '-' + this.pad(d); }
+  parse(k) { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); }
+  dShort(k) { const d = this.parse(k); return Component.WD[d.getDay()] + ', ' + this.pad(d.getDate()) + '/' + this.pad(d.getMonth() + 1); }
+  dLong(k) { const d = this.parse(k); return Component.WDL[d.getDay()] + ', ' + d.getDate() + ' de ' + Component.MON[d.getMonth()].toLowerCase(); }
+  money(v) { return v == null ? 'Sob consulta' : 'R$ ' + v.toLocaleString('pt-BR'); }
+  exams() { return this.state.sel.map(id => Component.EX.find(e => e.id === id)); }
+
+  slotsFor(k) {
+    const d = this.parse(k), wd = d.getDay();
+    if (wd === 0 || wd === 6 || k < '2026-12-09' || k > '2027-01-29') return null;
+    if (['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'].includes(k)) return null;
+    if (k === '2026-12-11' || k === '2026-12-22') return [];
+    const out = [];
+    for (let h = 7; h < 18; h++) for (const m of [0, 20, 40]) {
+      if (h === 12) continue;
+      const t = this.pad(h) + ':' + this.pad(m);
+      if (this.state.taken[k + t]) continue;
+      if (k === '2026-12-09' && t < '08:40') continue;
+      if (t === '08:40' || t === '10:00') { out.push(t); continue; }
+      let hs = 7; for (const c of k + t) hs = (hs * 31 + c.charCodeAt(0)) % 997;
+      if (hs % 3 !== 0) out.push(t);
+    }
+    return out;
+  }
+
+  maskCPF(v) { const d = v.replace(/\D/g, '').slice(0, 11); return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); }
+  maskPhone(v) { const d = v.replace(/\D/g, '').slice(0, 11); if (d.length <= 2) return d.length ? '(' + d : ''; if (d.length <= 7) return '(' + d.slice(0, 2) + ') ' + d.slice(2); return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7); }
+  maskDate(v) { const d = v.replace(/\D/g, '').slice(0, 8); return d.replace(/(\d{2})(\d)/, '$1/$2').replace(/(\d{2})(\d)/, '$1/$2'); }
+  validCPF(v) {
+    const c = v.replace(/\D/g, ''); if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+    for (const n of [9, 10]) { let s = 0; for (let i = 0; i < n; i++) s += +c[i] * (n + 1 - i); let r = (s * 10) % 11; if (r === 10) r = 0; if (r !== +c[n]) return false; }
+    return true;
+  }
+  formErrors() {
+    const f = this.state.form, e = {};
+    if (!f.cpf) e.cpf = 'Campo obrigatório: CPF.'; else if (!this.validCPF(f.cpf)) e.cpf = 'CPF inválido. Confira os 11 números.';
+    if (!f.name.trim()) e.name = 'Campo obrigatório: nome completo.'; else if (f.name.trim().split(/\s+/).length < 2) e.name = 'Informe nome e sobrenome.';
+    if (!f.birth) e.birth = 'Campo obrigatório: data de nascimento.'; else if (!/^\d{2}\/\d{2}\/\d{4}$/.test(f.birth)) e.birth = 'Use o formato dd/mm/aaaa.';
+    if (!f.phone) e.phone = 'Campo obrigatório: celular com WhatsApp.'; else if (f.phone.replace(/\D/g, '').length < 11) e.phone = 'Celular incompleto. Inclua o DDD.';
+    if (f.email && !/^\S+@\S+\.\S+$/.test(f.email)) e.email = 'E-mail inválido.';
+    if (this.state.conv && this.state.conv !== 'Particular' && !f.card.trim()) e.card = 'Campo obrigatório para convênio.';
+    return e;
+  }
+  coverage() {
+    const c = this.state.conv; const ex = this.exams();
+    if (!c || c === 'Particular') return { auth: [], no: [] };
+    const nc = Component.NOCOVER[c] || [];
+    return { no: ex.filter(e => nc.includes(e.mod)), auth: ex.filter(e => Component.AUTH.includes(e.mod) && !nc.includes(e.mod)) };
+  }
+
+  setForm(k, v) {
+    const form = { ...this.state.form, [k]: v };
+    let prefilled = this.state.prefilled;
+    if (k === 'cpf' && v === '123.456.789-09' && !form.name) {
+      Object.assign(form, { name: 'Maria Oliveira', birth: '14/03/1978', phone: '(85) 98812-3456', email: 'maria.oliveira@email.com', card: this.state.conv && this.state.conv !== 'Particular' ? '0 865 000123456 7' : '' });
+      prefilled = true;
+    }
+    this.setState({ form, prefilled, stepErr: '' });
+  }
+
+  go(step) { this.setState({ step, stepErr: '', conflict: false, summaryOpen: false }); window.scrollTo({ top: 0 }); }
+
+  next = () => {
+    const s = this.state;
+    if (s.step === 1 && !s.sel.length) return this.setState({ stepErr: 'Escolha pelo menos um exame para continuar.' });
+    if (s.step === 2) {
+      if (!s.conv) return this.setState({ stepErr: 'Escolha um convênio ou Particular.' });
+      if (this.coverage().no.length) return this.setState({ stepErr: 'Este convênio não cobre o exame escolhido.' });
+    }
+    if (s.step === 3) {
+      if (!s.date || !s.time) return this.setState({ stepErr: 'Escolha um dia e um horário.' });
+      if (s.time === '10:00' && !s.hotUsed) {
+        return this.setState({ taken: { ...s.taken, [s.date + s.time]: true }, time: null, conflict: true, hotUsed: true });
+      }
+    }
+    if (s.step === 4) {
+      const e = this.formErrors();
+      if (Object.keys(e).length || !s.consent) return this.setState({ showErr: true, stepErr: 'Corrija os campos destacados.' });
+    }
+    if (s.step === 5 && !s.upload && !s.bring) return this.setState({ stepErr: 'Envie o pedido ou marque “Vou levar no dia”.' });
+    if (s.step === 6) {
+      if (s.confirming) return;
+      this.setState({ confirming: true });
+      setTimeout(() => {
+        const ex = this.exams(); const cov = this.coverage();
+        const appt = { id: 'a1', exam: ex.map(e => e.name).join(' + '), date: s.date, time: s.time, conv: s.conv, status: cov.auth.length ? 'auth' : 'ok', prep: ex.map(e => e.prep).filter(Boolean).join(' ') || 'Sem preparo.', ids: s.sel };
+        this.setState(st => ({ confirming: false, view: 'done', appts: [appt, ...st.appts.filter(a => a.id !== 'a1')], mName: st.form.name, meus: 'list' }));
+        window.scrollTo({ top: 0 });
+      }, 1100);
+      return;
+    }
+    this.go(s.step + 1);
+  };
+  back = () => {
+    const s = this.state;
+    if (s.view === 'flow') return s.step > 1 ? this.go(s.step - 1) : this.setState({ view: 'intro' });
+    if (s.view === 'meus' && s.meus === 'code') return this.setState({ meus: 'cpf', mErr: '' });
+    this.setState({ view: 'intro' });
+  };
+
+  pickDate(k) { this.setState({ date: k, time: null, loadingSlots: true, conflict: false, stepErr: '' }); clearTimeout(this._lt); this._lt = setTimeout(() => this.setState({ loadingSlots: false }), 600); }
+
+  calKey = e => {
+    const map = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+    if (!(e.key in map)) return;
+    const k = e.target.getAttribute && e.target.getAttribute('data-key'); if (!k) return;
+    e.preventDefault();
+    const d = this.parse(k); d.setDate(d.getDate() + map[e.key]);
+    const nk = this.key(d.getFullYear(), d.getMonth(), d.getDate());
+    const el = e.currentTarget.querySelector('[data-key="' + nk + '"]');
+    if (el) { this._focusKey = nk; this.forceUpdate(() => el.focus()); }
+  };
+
+  closeSheet = () => this.setState({ sheet: null });
+  dragStart = e => { const el = this.sheetRef.current; if (!el) return; e.currentTarget.setPointerCapture(e.pointerId); this._drag = { y0: e.clientY, hist: [{ y: e.clientY, t: performance.now() }] }; el.style.transition = 'none'; };
+  dragMove = e => {
+    if (!this._drag) return; const el = this.sheetRef.current; let dy = e.clientY - this._drag.y0;
+    if (dy < 0) dy = -(Math.abs(dy) * 200 * 0.55) / (200 + 0.55 * Math.abs(dy));
+    el.style.transform = 'translateY(' + dy + 'px)';
+    this._drag.hist.push({ y: e.clientY, t: performance.now() }); if (this._drag.hist.length > 5) this._drag.hist.shift();
+  };
+  dragEnd = e => {
+    if (!this._drag) return; const el = this.sheetRef.current; const h = this._drag.hist; const a = h[0], b = h[h.length - 1];
+    const v = (b.y - a.y) / Math.max(1, b.t - a.t) * 1000; const dy = e.clientY - this._drag.y0;
+    const proj = dy + (v / 1000) * 0.99 / (1 - 0.99);
+    this._drag = null; el.style.transition = 'transform .5s cubic-bezier(.32,.72,0,1)';
+    if (proj > el.offsetHeight * 0.4) { el.style.transform = ''; this.closeSheet(); } else el.style.transform = 'translateY(0)';
+  };
+
+  addCal = () => {
+    const s = this.state; const [y, m, d] = s.date.split('-'); const [hh, mm] = s.time.split(':');
+    const dt = y + m + d + 'T' + hh + mm + '00';
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'DTSTART;TZID=America/Fortaleza:' + dt, 'SUMMARY:Exame - Clínica Radius', 'LOCATION:R. Padre Valdevino, 317, Aldeota, Fortaleza/CE', 'DESCRIPTION:' + this.exams().map(e => e.name).join(', '), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'radius-exame.ics'; a.click();
+  };
+
+  renderVals() {
+    const s = this.state, E = Component.EX;
+    const ex = this.exams();
+    const cov = this.coverage();
+    const nq = this.norm(s.q.trim());
+    const groupsMap = {};
+    E.filter(e => !nq || this.norm(e.name + ' ' + e.mod).includes(nq)).forEach(e => {
+      const sel = s.sel.includes(e.id);
+      (groupsMap[e.mod] = groupsMap[e.mod] || []).push({
+        ...e, sel, durTxt: e.dur + ' min', needsPrep: !!e.prep,
+        bg: sel ? '#EEF7E6' : '#fff', bd: sel ? '#3D7F0E' : '#E2E6E0', dot: sel ? '#3D7F0E' : '#fff',
+        pick: () => this.setState(st => {
+          if (!st.multi) return { sel: st.sel[0] === e.id ? [] : [e.id], stepErr: '' };
+          if (st.sel.includes(e.id)) return { sel: st.sel.filter(x => x !== e.id) };
+          if (st.sel.length >= 3) return null;
+          return { sel: [...st.sel, e.id], stepErr: '' };
+        })
+      });
+    });
+    const groups = Object.keys(groupsMap).map(mod => ({ mod, items: groupsMap[mod] }));
+
+    const ncq = this.norm(s.convQ);
+    const convList = Component.CONVS.filter(c => !ncq || this.norm(c).includes(ncq)).map(name => {
+      const sel = s.conv === name;
+      return { name, sel, bg: sel ? '#EEF7E6' : '#fff', bd: sel ? '#3D7F0E' : '#A3AAA0', dot: sel ? '#3D7F0E' : 'transparent', pick: () => this.setState({ conv: name, stepErr: '' }) };
+    });
+    const partSel = s.conv === 'Particular';
+
+    const [Y, M] = s.ym;
+    const first = new Date(Y, M, 1).getDay(), days = new Date(Y, M + 1, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < first; i++) cells.push({ key: 'x' + i, label: '', vis: 'hidden', tab: -1, border: '0', bg: 'transparent', color: 'transparent', weight: 400, cursor: 'default', disabled: true, selected: false, aria: '', pick: null });
+    const focusKey = (s.date && s.date.startsWith(Y + '-' + this.pad(M + 1))) ? s.date : null;
+    let firstAvail = null;
+    for (let d = 1; d <= days; d++) {
+      const k = this.key(Y, M, d), sl = this.slotsFor(k), disabled = sl === null, avail = sl && sl.length > 0, selected = s.date === k, today = k === '2026-12-08';
+      if (!disabled && !firstAvail) firstAvail = k;
+      cells.push({
+        key: k, label: d, vis: 'visible', disabled, selected,
+        aria: this.dLong(k) + (disabled ? ', indisponível' : avail ? ', com horários' : ', sem horários') + (today ? ', hoje' : ''),
+        bg: selected ? '#3D7F0E' : avail ? '#EEF7E6' : 'transparent',
+        color: selected ? '#fff' : disabled ? '#A3AAA0' : '#1F2A1F',
+        weight: avail || selected ? 600 : 400,
+        border: today ? '1.5px solid #5B6470' : '0',
+        cursor: disabled ? 'not-allowed' : 'pointer',
+        tab: -1,
+        pick: disabled ? null : () => this.pickDate(k)
+      });
+    }
+    const tk = this._focusKey && cells.find(c => c.key === this._focusKey) ? this._focusKey : (focusKey || firstAvail);
+    cells.forEach(c => { if (c.key === tk) c.tab = 0; });
+
+    const slots = s.date ? (this.slotsFor(s.date) || []) : [];
+    const mk = t => { const sel = s.time === t; return { time: t, sel, bg: sel ? '#3D7F0E' : '#fff', bd: sel ? '#3D7F0E' : '#CBD2C7', color: sel ? '#fff' : '#1F2A1F', pick: () => this.setState({ time: t, conflict: false, stepErr: '' }) }; };
+    const periods = (!s.date || s.loadingSlots || !slots.length) ? [] : [
+      { label: 'Manhã', slots: slots.filter(t => t < '12:00').map(mk) },
+      { label: 'Tarde', slots: slots.filter(t => t >= '12:00').map(mk) }
+    ].filter(p => p.slots.length);
+
+    const f = s.form, errs = s.showErr ? this.formErrors() : {};
+    const isConv = s.conv && s.conv !== 'Particular';
+    const fdef = [
+      ['cpf', 'CPF', '', 'numeric', 'off', '000.000.000-00', v => this.maskCPF(v), 'Para testar o preenchimento automático, use 123.456.789-09'],
+      ['name', 'Nome completo', '', 'text', 'name', '', v => v],
+      ['birth', 'Data de nascimento', '', 'numeric', 'bday', 'dd/mm/aaaa', v => this.maskDate(v)],
+      ['phone', 'Celular com WhatsApp', '', 'tel', 'tel', '(85) 90000-0000', v => this.maskPhone(v)],
+      ['email', 'E-mail', '(opcional)', 'email', 'email', '', v => v.trim()]
+    ];
+    if (isConv) fdef.push(['card', 'Número da carteirinha (' + s.conv + ')', '', 'numeric', 'off', '', v => v]);
+    const fields = fdef.map(([id, label, opt, mode, ac, ph, m, hint]) => ({
+      id: 'f-' + id, label, opt, mode, ac, ph, value: f[id], err: errs[id] || false, hint: errs[id] ? false : (hint || false),
+      invalid: !!errs[id], descId: 'f-' + id + '-err', border: errs[id] ? '2px solid #B42318' : '1px solid #CBD2C7',
+      on: e => this.setForm(id, m(e.target.value))
+    }));
+    const consentErr = s.showErr && !s.consent;
+
+    const totalDur = ex.reduce((a, e) => a + e.dur, 0);
+    const summaryRows = [];
+    if (ex.length) summaryRows.push({ k: 'Exame', v: ex.map(e => e.name).join(', ') });
+    if (s.conv) summaryRows.push({ k: 'Pagamento', v: s.conv });
+    if (s.date && s.time && s.step > 3) summaryRows.push({ k: 'Quando', v: this.dShort(s.date) + ' às ' + s.time });
+    const summaryLine = summaryRows.map(r => r.v).join(' · ');
+
+    const preps = ex.map(e => ({ name: e.name, prep: e.prep || 'Sem preparo.', prepLower: (e.prep || 'sem preparo.').replace(/^./, c => c.toLowerCase()) }));
+    const authNote = cov.auth.length ? 'Precisa de autorização: nossa equipe confirma em até 24h úteis.' : false;
+    const total = ex.some(e => e.price == null) ? 'Sob consulta' : this.money(ex.reduce((a, e) => a + e.price, 0));
+    const reviewRows = [
+      { k: 'Exame', v: ex.map(e => e.name + ' (' + e.dur + ' min)').join(', '), note: false, edit: () => this.go(1), aria: 'Alterar exame' },
+      { k: 'Data e horário', v: s.date ? this.dLong(s.date).replace(/^./, c => c.toUpperCase()) + ' às ' + s.time : '', note: false, edit: () => this.go(3), aria: 'Alterar data e horário' },
+      { k: 'Pagamento', v: partSel ? 'Particular · ' + total : (s.conv || '') + (f.card ? ' · ' + f.card : ''), note: authNote, edit: () => this.go(2), aria: 'Alterar pagamento' },
+      { k: 'Paciente', v: f.name + ' · CPF ' + f.cpf + ' · ' + f.phone, note: false, edit: () => this.go(4), aria: 'Alterar dados' },
+      { k: 'Pedido médico', v: s.upload ? 'Enviado: ' + s.upload.name : 'Vou levar no dia', note: false, edit: () => this.go(5), aria: 'Alterar pedido médico' }
+    ];
+
+    const stMap = { ok: ['Confirmado', '✓', '#EEF7E6', '#2F650A'], auth: ['Aguardando autorização', '◷', '#EAF2FB', '#174F82'], cancel: ['Cancelado', '✕', '#FDECEA', '#8A1B12'], done: ['Realizado', '✓', '#F0F2EE', '#3F4651'] };
+    const toItem = a => {
+      const [status, stIcon, stBg, stColor] = stMap[a.status];
+      return { ...a, status, stIcon, stBg, stColor, when: this.dShort(a.date) + ' às ' + a.time, op: a.status === 'cancel' ? 0.75 : 1,
+        actions: a.status === 'ok' || a.status === 'auth',
+        resched: () => this.setState({ view: 'flow', step: 3, sel: a.ids, conv: a.conv, date: null, time: null }),
+        prep: () => this.setState({ sheet: { kind: 'prep', id: a.id } }),
+        cancel: () => this.setState({ sheet: { kind: 'cancel', id: a.id } }) };
+    };
+    const upcoming = s.appts.filter(a => a.date >= '2026-12-08' && a.status !== 'cancel').map(toItem);
+    const past = s.appts.filter(a => !(a.date >= '2026-12-08' && a.status !== 'cancel')).map(toItem);
+    const apptGroups = [{ label: 'Próximos', items: upcoming }, { label: 'Anteriores', items: past }].filter(g => g.items.length);
+    const sheetAppt = s.sheet ? toItem(s.appts.find(a => a.id === s.sheet.id)) : { exam: '', when: '', prep: '' };
+
+    const firstName = ((s.form.name || s.mName || 'Maria Oliveira').split(' ')[0]);
+    const headerTitle = s.view === 'flow' ? ['Exame', 'Convênio', 'Data e horário', 'Seus dados', 'Pedido médico', 'Revisão'][s.step - 1] : s.view === 'done' ? 'Agendamento confirmado' : 'Meus agendamentos';
+    const headerSub = s.view === 'flow' ? 'Passo ' + s.step + ' de 6' : 'Clínica Radius';
+
+    return {
+      isIntro: s.view === 'intro', isFlow: s.view === 'flow', isDone: s.view === 'done', isMeus: s.view === 'meus', showHeader: s.view !== 'intro',
+      start: () => { this.setState({ view: 'flow', step: 1 }); window.scrollTo({ top: 0 }); },
+      goMeus: () => this.setState({ view: 'meus' }), goMeusList: () => { this.setState({ view: 'meus', meus: 'list' }); window.scrollTo({ top: 0 }); },
+      restart: () => { this.setState({ view: 'flow', step: 1, sel: [], date: null, time: null, upload: null, bring: false, conflict: false, summaryOpen: false }); window.scrollTo({ top: 0 }); },
+      back: this.back, next: this.next, headerTitle, headerSub, step: s.step, progressPct: (s.step / 6 * 100) + '%',
+      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5, s6: s.step === 6,
+      hasSummary: s.step > 1 && summaryRows.length > 0, summaryOpen: s.summaryOpen, summaryRows, summaryLine, summaryToggleTxt: s.summaryOpen ? 'Fechar' : 'Ver',
+      toggleSummary: () => this.setState({ summaryOpen: !s.summaryOpen }),
+      stepErr: s.stepErr || false, confirming: s.confirming,
+      ctaLabel: s.step === 6 ? (s.confirming ? 'Confirmando…' : 'Confirmar agendamento') : 'Continuar',
+      q: s.q, onQ: e => this.setState({ q: e.target.value }), groups, noResults: groups.length === 0,
+      multi: s.multi, multiBg: s.multi ? '#3D7F0E' : '#C9CFC5', multiKnob: s.multi ? 'translateX(20px)' : 'none',
+      toggleMulti: () => this.setState({ multi: !s.multi, sel: s.multi ? s.sel.slice(0, 1) : s.sel }), multiMax: s.multi && s.sel.length >= 3,
+      partSel, partBg: partSel ? '#EEF7E6' : '#fff', partBd: partSel ? '#3D7F0E' : '#E2E6E0', partDot: partSel ? '#3D7F0E' : 'transparent',
+      pickPart: () => this.setState({ conv: 'Particular', stepErr: '' }),
+      priceRows: ex.map(e => ({ name: e.name, price: this.money(e.price) })), priceTotal: total,
+      convQ: s.convQ, onConvQ: e => this.setState({ convQ: e.target.value }), convList,
+      convAlertAuth: cov.auth.length > 0 && !cov.no.length, authText: 'Este exame precisa de autorização da ' + s.conv + '. Você pode agendar agora e nossa equipe confirma em até 24h úteis.',
+      convAlertNo: cov.no.length > 0, noCoverText: 'A ' + s.conv + ' não cobre ' + cov.no.map(e => e.name).join(', ') + ' na Radius. Você pode fazer como particular ou falar com a gente.',
+      totalDur: totalDur + ' min', conflict: s.conflict,
+      pickNext: () => { this.setState({ ym: [2026, 11] }); this.pickDate('2026-12-09'); setTimeout(() => this.setState({ time: '08:40' }), 620); },
+      monthLabel: Component.MON[M] + ' ' + Y, prevDisabled: Y === 2026 && M === 11, nextDisabled: Y === 2027,
+      prevMonth: () => { this._focusKey = null; this.setState({ ym: [2026, 11] }); }, nextMonth: () => { this._focusKey = null; this.setState({ ym: [2027, 0] }); },
+      cells, calKey: this.calKey, hasDate: !!s.date, dateLong: s.date ? this.dLong(s.date) : '',
+      loadingSlots: s.loadingSlots, skel: [1, 2, 3, 4, 5, 6, 7, 8], slotsEmpty: !!s.date && !s.loadingSlots && slots.length === 0, periods,
+      waitlisted: !!s.waitlist[s.date], notWaitlisted: !s.waitlist[s.date], joinWait: () => this.setState({ waitlist: { ...s.waitlist, [s.date]: true } }),
+      fields, prefilled: s.prefilled, consent: s.consent, consentInvalid: consentErr, consentErr, consentBorder: consentErr ? '2px solid #B42318' : '1px solid #E2E6E0',
+      toggleConsent: () => this.setState({ consent: !s.consent }),
+      noUpload: !s.upload, hasUpload: !!s.upload, uploading: s.uploading, notUploading: !s.uploading, uploadErr: s.uploadErr || false,
+      dropBd: s.uploadErr ? '#B42318' : '#A9C98F',
+      uploadIsImg: !!(s.upload && s.upload.img), uploadBg: s.upload ? 'url("' + s.upload.url + '")' : 'none', uploadName: s.upload ? s.upload.name : '', uploadSize: s.upload ? s.upload.size : '',
+      onFile: e => {
+        const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
+        const okType = /^image\//.test(file.type) || file.type === 'application/pdf';
+        if (!okType) return this.setState({ uploadErr: 'Formato não aceito. Envie uma foto (JPG, PNG) ou um PDF.' });
+        if (file.size > 10 * 1024 * 1024) return this.setState({ uploadErr: 'Arquivo muito grande (' + (file.size / 1048576).toFixed(1).replace('.', ',') + ' MB). O limite é 10 MB.' });
+        this.setState({ uploading: true, uploadErr: '' });
+        setTimeout(() => this.setState({ uploading: false, bring: false, stepErr: '', upload: { name: file.name, url: URL.createObjectURL(file), img: /^image\//.test(file.type), size: (file.size / 1024 < 1024 ? Math.round(file.size / 1024) + ' KB' : (file.size / 1048576).toFixed(1).replace('.', ',') + ' MB') } }), 900);
+      },
+      removeUpload: () => this.setState({ upload: null }),
+      bring: s.bring, toggleBring: () => this.setState({ bring: !s.bring, stepErr: '' }), bringBg: s.bring ? '#EEF7E6' : '#fff', bringBd: s.bring ? '#3D7F0E' : '#E2E6E0',
+      preps, reviewRows,
+      examNames: ex.map(e => e.name).join(' + '), time: s.time || '', dateShort: s.date ? this.dShort(s.date) : '',
+      dateLongCap: s.date ? this.dLong(s.date).replace(/^./, c => c.toUpperCase()) : '', firstName, addCal: this.addCal,
+      meusCpf: s.meus === 'cpf', meusCode: s.meus === 'code', meusList: s.meus === 'list',
+      mCpf: s.mCpf, onMCpf: e => this.setState({ mCpf: this.maskCPF(e.target.value), mErr: '' }),
+      mCode: s.mCode, onMCode: e => this.setState({ mCode: e.target.value.replace(/\D/g, '').slice(0, 6), mErr: '' }),
+      mErr: s.mErr || false, mErrBool: !!s.mErr,
+      sendCode: () => this.validCPF(s.mCpf) ? this.setState({ meus: 'code', mErr: '' }) : this.setState({ mErr: 'CPF inválido. Confira os 11 números.' }),
+      checkCode: () => s.mCode === '123456' ? this.setState({ meus: 'list', mErr: '' }) : this.setState({ mErr: 'Código incorreto. Confira a mensagem no WhatsApp.' }),
+      apptGroups,
+      sheetRef: this.sheetRef, sheetTf: s.sheet ? 'translateY(0)' : 'translateY(110%)', sheetHidden: !s.sheet,
+      scrimOp: s.sheet ? 1 : 0, scrimPE: s.sheet ? 'auto' : 'none', closeSheet: this.closeSheet,
+      sheetCancel: !!(s.sheet && s.sheet.kind === 'cancel'), sheetPrep: !!(s.sheet && s.sheet.kind === 'prep'),
+      sheetTitle: s.sheet ? (s.sheet.kind === 'cancel' ? 'Cancelar agendamento' : 'Preparo') : '', sheetAppt,
+      confirmCancel: () => this.setState(st => ({ appts: st.appts.map(a => a.id === st.sheet.id ? { ...a, status: 'cancel' } : a), sheet: null })),
+      dragStart: this.dragStart, dragMove: this.dragMove, dragEnd: this.dragEnd
+    };
+  }
+}
+</script>
+</body>
+</html>
